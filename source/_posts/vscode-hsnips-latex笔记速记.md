@@ -1,13 +1,32 @@
 ---
-title: vscode+hsnips+latex笔记速记
+title: vscode+hsnips+$\LaTeX$笔记速记
 date: 2024-04-07 11:08:24
 tags:
-- latex
+- LaTeX
 - hsnips
-- 数学
+categories:
+- LaTeX
+mathjax: true
 ---
-使用本方法记数学笔记，可以达到与 [Gilles Castel](https://castel.dev/post/lecture-notes-1/) 相当的速度。不使用 vim 的原因或许只是感觉太复杂了，不像 vscode 这样好用。
+你是否想要在上课的时候随着老师讲课写出笔记？你是否钦慕电子笔记工整漂亮的公式？或者你只是想快点写 $\LaTeX$ 公式？本教程将试着教你如何使用 vscode+hsnips+$\LaTeX$ 记数学笔记。
+
+内容包括：
+
+- TeX Live 在 Windows 或 Linux 下的安装
+- vscode 的配置
+- hsnips 的配置，并详细解释为什么要这样配置
+- 用 regex-railroad-diagram 等工具写自己的 hsnips 片段
+
+我们的目标是在 vscode 中达到与 [Gilles Castel](https://castel.dev/post/lecture-notes-1/) 相当的速度(与手写一样快)。
+
+<!-- more -->
 
 在用本教程方法之前，您应当注意：
+
 - markdown 与 [typst](https://typst.app/) 也可以用来记笔记，并且远没有 $\LaTeX$ 这样复杂。如果您的笔记没有「高度定制」的内容，请优先考虑它们。
-- 本教程的配置内容相当繁琐，并且您可能需要 1-2 周的练习才能达到上课跟记笔记的速度。
+- 本教程的配置内容相当繁琐，并且您（至少）需要 1-2 周的练习才能达到上课跟记笔记的速度。
+
+## TeX Live 安装
+
+本节内容参考了[王然老师的教程](https://tug.org/docs/latex/install-latex-guide-zh-cn/install-latex-guide-zh-cn.pdf)，对其中少部分内容进行了修改。如有问题请查阅原文。
+

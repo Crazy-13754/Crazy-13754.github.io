@@ -3,10 +3,9 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: Crazy_13754 的博客
-subtitle: "繁花落尽终有时"
-# 繁花落尽终有时，静看晨昏换流年。
-description: "使用 Hexo 搭建的个人博客"
+title: 似水流年
+subtitle: "Crazy_13754's Blog"
+description: "繁花落尽终有时，静看晨昏换流年。"
 keywords: Crazy_13754, Blog
 author: Crazy_13754
 language: zh-CN
@@ -103,3 +102,9 @@ theme: next
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: ""
+
+search:
+  path: search.xml
+  field: post
+  content: true
+  format: html
