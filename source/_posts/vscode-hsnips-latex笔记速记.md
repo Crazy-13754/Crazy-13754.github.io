@@ -26,7 +26,10 @@ mathjax: true
 - markdown 与 [typst](https://typst.app/) 也可以用来记笔记，并且远没有 $\LaTeX$ 这样复杂。如果您的笔记没有「高度定制」的内容，请优先考虑它们。
 - 本教程的配置内容相当繁琐，并且您（至少）需要 1-2 周的练习才能达到上课跟记笔记的速度。
 
-## TeX Live 安装
+## TeX Live 安装（Linux）
 
-本节内容参考了[王然老师的教程](https://tug.org/docs/latex/install-latex-guide-zh-cn/install-latex-guide-zh-cn.pdf)，对其中少部分内容进行了修改。如有问题请查阅原文。
+本节内容根据[王然老师的教程](https://tug.org/docs/latex/install-latex-guide-zh-cn/install-latex-guide-zh-cn.pdf)对 Linux 的安装进行了修改。
 
+若您是 Windows 或 macOS 用户，请参考他的教程。
+
+请不要使用 `sudo apt install texlive-full`，因为远挰的包并不一定是最新的，因此 `tlmgr` 会出错。

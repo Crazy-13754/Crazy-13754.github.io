@@ -65,5 +65,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v2
         with:
-          repository: Crazy-13754/Crazy-13754.github.io # 设置你的仓库
           token: ${{ secrets.GITHUB_TOKEN }}
