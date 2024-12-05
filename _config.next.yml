@@ -708,7 +708,7 @@ livere_uid: # <your_uid>
 gitalk:
   enable: true
   github_id: Crazy-13754 # GitHub repo owner
-  repo: Crazy-13754.github.io # Repository name to store issues
+  repo: github-comments # Repository name to store issues
   client_id: Ov23liSE2dyT11hW1XV9 # GitHub Application Client ID
   client_secret: 1a107d83c964869bd4ded45798e0f2dfec28b545 # GitHub Application Client Secret
   admin_user: # GitHub repo owner and collaborators, only these guys can initialize gitHub issues
