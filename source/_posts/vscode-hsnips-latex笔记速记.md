@@ -300,7 +300,7 @@ sudo tlmgr update --self --all
 {% note default no-icon 对以上部分代码的解释 %}
 - `"latex-workshop.latex.autoBuild.run": "onSave",`: 当保存时自动编译，替代选项是 `onFileChange`（在检测到任何依赖文件发生更改时，即使是由其他应用程序修改的，也会构建项目）。在初期不太熟练，需要及时查看效果时，这样可以快速预览，同时又不像 `onFileChange` 那样频繁编译。
 - `  "latex-workshop.message.error.show": false,` 和 `"latex-workshop.message.warning.show": false,` 用于关闭错误和警告的显示，因为当你在写笔记时，这些信息会干扰你的注意力，并且错误提示对于排查问题并不是很有用。
-- `"latex-workshop.latex.tools"` 定义了一些编译工具，这里定义了 `xelatex`, `pdflatex`, `latexmk`, `bibtex`, `xelatex-minted`, `pdflatex-minted`。
+- `"latex-workshop.latex.tools"` 定义了一些编译工具，这里定义了 `xelatex`, `pdflatex`, `latexmk`, `bibtex`, `xelatex-minted`, `pdflatex-minted`。每条内容分别定义了工具的名称、命令、参数。
 - `"latex-workshop.latex.recipes"` 定义了一些编译方案，这里定义了 `XeLaTeX`, `PDFLaTeX`, `BibTeX`, `LaTeXmk`, `xelatex-minted`, `pdflatex-minted`, `xelatex -> bibtex -> xelatex*2`, `xelatex-minted -> bibtex -> xelatex-minted*2`, `pdflatex -> bibtex -> pdflatex*2`。
 - `"latex-workshop.latex.clean.fileTypes"` 定义了一些需要清理的文件类型。
 - `"latex-workshop.latex.autoClean.run": "onFailed",` 定义了在编译失败时自动清理。替代选项是 `onBuilt`（在构建完成后清理）。使用 `onBuilt` 可以让你的文件夹更干净；使用 `onFailed` 可以让你编译快一点（在使用编译链配方并且有 `bibtex` 无关修改时，可以先编译一次，保留文件，随后只使用基础配方快速得到完整文件）。
@@ -316,6 +316,23 @@ sudo tlmgr update --self --all
 Hello, world!
 \end{document}
 ```
+
+{% note info 编译器的选择 %}
+
+当你不知道该用什么时选择 `xelatex` 配方。
+
+LaTeX 是一个排版系统，而不是一个编程语言。因此，它需要一个编译器来将 `.tex` 文件编译成 `.pdf` 文件。常见的编译器有 `pdflatex`, `xelatex`, `lualatex`。我们安装的 TeX Live 包含了这三个编译器，以及一些其他的工具。
+
+- `pdflatex` 是旧的 TeX 语言的实现，并不支持 Unicode 字符和 OpenType 字体。但是，它的兼容性很好（可以使用一些老的包），因此在一些老的模板中仍然使用。
+- `xelatex` 是基于 XeTeX 的实现，支持 Unicode 字符和 OpenType 字体。它是现在最常用的编译器。
+- `lualatex` 是基于 LuaTeX 的实现，支持 Unicode 字符和 OpenType 字体，同时还支持 Lua 语言。它的速度比 `xelatex` 快，但是在一些包的兼容性上不如 `xelatex`。
+
+我们的配方还提供了 `xelatex-minted` 和 `pdflatex-minted`，这两个配方支持 `minted` 包，这是一个用于代码高亮的包。该配方编译时多了 `--shell-escape` 参数，因为该包通过调用外部 `pygments` 程序来进行代码高亮。但是，该参数使得编译过程中可以执行外部程序，因此可能会有一些安全问题，因此平常不建议使用这两个配方。
+
+配方中还有一些链配方，如 `xelatex -> bibtex -> xelatex*2`，这种配方可以在编译时自动编译参考文献。这种配方在第一次编译时会生成 `.aux` 文件，第二次编译时会生成 `.bbl` 文件，第三次编译时会将参考文献插入到文档中。在没有参考文献的情况下这个配方会报错，因此在没有参考文献的情况下使用 `xelatex` 配方即可。
+
+此外，本人没有用过 `biblatex`，因此没有配置 `biber`，如果你需要使用 `biblatex`，请自行配置。
+{% endnote %}
 
 保存后编译，VS Code 下方栏应该出现一个 `√`，表示编译成功，并生成了一个 `.pdf` 文件。焦点在 `.pdf` 文件上，按 `Ctrl + Alt + V`，应该可以看到预览。
 
@@ -1400,3 +1417,46 @@ snippet jacobi "jacobi" im
 \\end{bmatrix}
 endsnippet
 ```
+
+### 使用说明
+
+代码片段的核心思想就是通过能够较快输入的字符（触发字符，最好短、并且不容易与其他字符冲突）来触发代码片段的生成，从而减少输入时间。
+
+HyperSnips 的代码片段是通过正则表达式来匹配触发字符的，并且由 Orange X4 大佬开发的版本支持代码片段只在数学环境下触发。
+
+每个代码片段的格式如下：
+
+```markdown
+snippet 触发字符 "代码片段描述" 触发条件
+代码片段内容
+endsnippet
+```
+
+其中：
+- 触发字符：触发代码片段的字符，可以是一个字符串，也可以是一个正则表达式。
+- 代码片段描述：代码片段的描述，用于在代码片段提示框中显示。
+- 触发条件：触发代码片段的条件，可以是 `i`（在词语内部也会触发）、`A`（自动展开）、`m`（数学模式）。
+- 代码片段内容：代码片段的具体内容，支持使用光标位置、传入参数、使用函数等。
+
+这里提供了一些常用的代码片段的速查表，可以根据自己的需求进行修改。
+
+### 代码片段速查表
+
+<center>
+
+| 触发方式               | 代码片段描述     | 说明                                                                 |
+| ---------------------- | ---------------- | -------------------------------------------------------------------- |
+| 选中文本后按 `//`      | Fraction         | 将选择的文本放在分子上，`\frac{分子}{分母}` 在数学环境中生成分式     |
+| 输入一个变量名后按 `/` | Fraction no ()   | 变量符合“数字 字母 （下滑线）数字”的格式，如 11x_{31}                |
+| `（内容）/`            | Fraction with () | 将括号内的文本放在分子上，分母为括号，即生成 `\frac{括号内的内容}{}` |
+
+
+
+</center>
+
+{% note primary %}
+- `biblatex` 的配置。
+- Tab 键使用冲突问题。
+- 英文输入冲突问题。
+- 输入法问题。
+{% endnote %}
