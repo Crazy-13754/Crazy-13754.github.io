@@ -493,4 +493,210 @@ PHP 提供了多种错误处理函数，如 `die()`、`trigger_error()`、`set_e
 
 知道了这些我们就可以了解一些常见的 WEB 攻击了。
 
+## 常见 WEB 攻击
 
+### XSS 攻击
+
+XSS（Cross-Site Scripting）跨站脚本攻击，是一种常见的 Web 攻击方式，攻击者通过在 Web 页面中插入恶意脚本，获取用户的敏感信息。其基于浏览器会解析并执行所有含有关键字的内容的特性。
+
+例如：
+
+```html xss.html
+<script>
+    alert("XSS");
+</script>
+
+<img src="x" onerror="alert('XSS')">
+```
+
+```html xss.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>XSS 攻击示例</title>
+    <script>
+        function submitForm(event) {
+            event.preventDefault(); // 阻止表单默认提交行为
+
+            var input = document.getElementById("userInput").value;
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", "xss.php", true);
+            xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    document.getElementById("result").innerHTML = xhr.responseText;
+                }
+            };
+            xhr.send("comment=" + encodeURIComponent(input));
+        }
+
+        function loadComments() {
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", "comments.txt", true);
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    document.getElementById("result").innerHTML = xhr.responseText;
+                }
+            };
+            xhr.send();
+        }
+
+        window.onload = loadComments;
+    </script>
+</head>
+<body>
+    <h1>XSS 攻击示例</h1>
+    <form onsubmit="submitForm(event)">
+        <label for="userInput">输入内容:</label>
+        <input type="text" id="userInput" name="userInput">
+        <input type="submit" value="提交">
+    </form>
+
+    <h2>结果:</h2>
+    <div id="result"></div>
+</body>
+</html>
+```
+
+```php xss.php
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $comment = $_POST['comment'];
+    // $comment = htmlspecialchars($comment); // 防止 XSS 攻击
+    $file = 'comments.txt';
+
+    // 追加评论到文件
+    file_put_contents($file, $comment . "\n", FILE_APPEND);
+
+    // 读取文件内容并返回
+    echo file_get_contents($file);
+}
+
+if ($_SERVER["REQUEST_METHOD"] == "GET") {
+    $file = 'comments.txt';
+    echo file_get_contents($file);
+}
+?>
+```
+
+```html xss_safe.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>XSS 攻击示例</title>
+    <script>
+        function submitForm(event) {
+            event.preventDefault(); // 阻止表单默认提交行为
+
+            var input = document.getElementById("userInput").value;
+            var resultDiv = document.getElementById("result");
+            resultDiv.textContent = input; // 使用 textContent 防止 XSS 攻击
+        }
+    </script>
+</head>
+<body>
+    <h1>XSS 攻击示例</h1>
+    <form onsubmit="submitForm(event)">
+        <label for="userInput">输入内容:</label>
+        <input type="text" id="userInput" name="userInput">
+        <input type="submit" value="提交">
+    </form>
+
+    <h2>结果:</h2>
+    <div id="result"></div>
+</body>
+</html>
+```
+
+```php xss_safe.php
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $comment = $_POST['comment'];
+    $comment = htmlspecialchars($comment); // 防止 XSS 攻击
+    $file = 'comments.txt';
+
+    // 追加评论到文件
+    file_put_contents($file, $comment . "\n", FILE_APPEND);
+
+    // 读取文件内容并返回
+    echo file_get_contents($file);
+}
+```
+
+```php clear.php
+<?php
+$file = 'comments.txt';
+file_put_contents($file, '');
+?>
+```
+
+### PHP 攻击
+
+#### PHP 比较
+
+PHP 中的比较运算符有 `==` 和 `===` 两种，其中 `==` 用于比较值，`===` 用于比较值和类型。在 PHP 中，`==` 会进行类型转换，`===` 不会进行类型转换。
+
+```php
+<?php
+$number = 0;
+$string = '0';
+
+if ($number == $string) {
+    echo "相等";
+} else {
+    echo "不相等";
+}
+?>
+```
+
+因此，若比较哈希值时使用 `==` 运算符，可能会导致哈希碰撞攻击。
+
+```php
+<?php
+$hash1 = md5('240610708');
+$hash2 = md5('QNKCDZO');
+
+if ($hash1 == $hash2) {
+    echo "相等\n";
+    echo $hash1 . "\n";
+    echo $hash2 . "\n";
+} else {
+    echo "不相等";
+}
+?>
+```
+
+#### PHP 文件包含
+
+PHP 中的 `include` 和 `require` 函数用于包含文件，可以包含本地文件或远程文件。如果用户可以控制包含的文件名，可能会导致文件包含漏洞。
+
+```php
+<?php
+$file = $_GET['file'];
+include $file;
+?>
+```
+
+```php
+<?php
+$file = $_GET['file'];
+require $file;
+?>
+```
+
+#### PHP 反序列化
+
+PHP 中的 `serialize()` 和 `unserialize()` 函数用于序列化和反序列化对象。如果用户可以控制序列化的数据，可能会导致反序列化漏洞。
+
+```php
+<?php
+$data = $_GET['data'];
+$object = unserialize($data);
+?>
+```
+
+### SQL 注入
+
+SQL 注入是一种常见的 Web 攻击方式，攻击者通过在 Web 表单中输入恶意 SQL 语句，获取数据库中的敏感信息。SQL 注入通常发生在用户输入的数据未经过验证和过滤的情况下。
+
+不会。
