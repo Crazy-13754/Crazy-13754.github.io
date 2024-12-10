@@ -632,6 +632,8 @@ file_put_contents($file, '');
 
 ### PHP 攻击
 
+
+
 #### PHP 比较
 
 PHP 中的比较运算符有 `==` 和 `===` 两种，其中 `==` 用于比较值，`===` 用于比较值和类型。在 PHP 中，`==` 会进行类型转换，`===` 不会进行类型转换。
@@ -666,6 +668,61 @@ if ($hash1 == $hash2) {
 ?>
 ```
 
+{% note info %}
+不仅是比较，PHP 中几乎所有的函数都有涉及到类型自动转换的问题，所以不规范的代码能造成的问题很多。
+
+1. `switch` 语句会进行松散比较。
+```php
+<?php
+switch ("0") {
+    case 0:
+        echo "匹配到 0\n"; // 这行会被执行
+        break;
+    case "0":
+        echo "匹配到 '0'\n";
+        break;
+    default:
+        echo "没有匹配到\n";
+}
+?>
+```
+2. `intval()` 函数会在没有指定基数时进行自动识别，并且会忽略字符串中的非数字字符。
+```php
+<?php
+echo intval("47"); // 输出: 47
+echo intval("47jiuhao"); // 输出: 47
+echo intval("jiuhao47"); // 输出: 0
+echo intval("47", 8); // 输出: 39
+echo intval("0x47", 16); // 输出: 71
+?>
+```
+3. `strpos()` 函数会返回字符串的位置，如果没有找到则返回 `false`。
+```php
+<?php
+$haystack = "jiuhao47";
+$needle = "j";
+
+if (strpos($haystack, $needle) != false) {
+    echo "Found!";
+} else {
+    echo "Not found!";
+}
+?>
+```
+
+{% endnote %}
+
+#### PHP 注入
+
+PHP 注入是一种常见的 Web 攻击方式，攻击者通过在 Web 表单中输入恶意 PHP 代码，获取服务器的敏感信息。PHP 注入通常发生在用户输入的数据未经过验证和过滤的情况下。
+
+#### PHP 代码执行
+
+PHP 中的 `eval()` 函数用于执行字符串中的 PHP 代码。如果用户可以控制 `eval()` 函数的参数，可能会导致代码执行漏洞。
+
+#### PHP 变量覆盖
+
+PHP 中的 `extract()` 函数用于将数组中的键值对转换为变量。如果用户可以控制数组的键值对，可能会导致变量覆盖漏洞。
 #### PHP 文件包含
 
 PHP 中的 `include` 和 `require` 函数用于包含文件，可以包含本地文件或远程文件。如果用户可以控制包含的文件名，可能会导致文件包含漏洞。
@@ -695,8 +752,42 @@ $object = unserialize($data);
 ?>
 ```
 
+#### PHP 伪协议
+
+PHP 中的伪协议是一种特殊的协议，用于访问不同的资源。如果用户可以控制伪协议的参数，可能会导致伪协议漏洞。包括 `file://`、`php://`、`data://`等。
+
+例如，若服务器上存在这样的代码：
+
+```php
+<?php
+$file = $_GET['file'];
+include "file://$file";
+?>
+```
+
+则用户可以通过 `file://` 伪协议包含任意文件。
+
+```url
+http://example.com/index.php?file=php://filter/convert.base64-encode/resource=index.php
+```
+
+防止它的办法是过滤输入：
+
+```php
+<?php
+$allowed_files = array('file1.txt', 'file2.html', 'file3.jpg');
+$file = $_GET['file'];
+
+if (in_array($file, $allowed_files)) {
+    include $file;
+} else {
+    die("文件不存在");
+}
+?>
+```
+
 ### SQL 注入
 
 SQL 注入是一种常见的 Web 攻击方式，攻击者通过在 Web 表单中输入恶意 SQL 语句，获取数据库中的敏感信息。SQL 注入通常发生在用户输入的数据未经过验证和过滤的情况下。
 
-不会。
+不会这个。
