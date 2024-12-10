@@ -706,7 +706,7 @@ livere_uid: # <your_uid>
 # Gitalk
 # For more information: https://gitalk.github.io
 gitalk:
-  enable: flase
+  enable: false
   github_id: Crazy-13754 # GitHub repo owner
   repo: github-comments # Repository name to store issues
   client_id: Ov23liSE2dyT11hW1XV9 # GitHub Application Client ID
@@ -723,7 +723,7 @@ gitalk:
 # Utterances
 # For more information: https://utteranc.es
 utterances:
-  enable: flase
+  enable: false
   repo: Crazy-13754/github-comments # Github repository owner and name
   # Available values: pathname | url | title | og:title
   issue_term: pathname
