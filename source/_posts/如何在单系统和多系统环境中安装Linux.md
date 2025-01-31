@@ -1,5 +1,5 @@
 ---
-title: 如何在单系统和多系统环境中安装Linux
+title: 在单系统和多系统环境中安装并配置 Ubuntu
 date: 2025-01-29 10:55:31
 tags:
 - 网安导
@@ -170,12 +170,12 @@ sudo apt install vim git curl wget net-tools -y
 个人建议先下[Spark Store](https://www.spark-app.store/download)，因为真的方便。
 
 {% note info 关于下载安装软件%}
-“spark-store_4.3.3.2_amd64.deb” 中 amd64 是指 amd64 架构，即 64 位系统，如果你是 32 位系统，下载 i386 的；.deb 是 Debian 的安装包，Ubuntu 是基于 Debian 的，所以 Ubuntu 也可以安装 .deb 包。
+`spark-store_4.3.3.2_amd64.deb` 中 `amd64` 是指 amd64 架构，即 64 位系统，如果你是 32 位系统，下载 i386 的；`.deb` 是 Debian 的安装包，Ubuntu 是基于 Debian 的，所以 Ubuntu 也可以安装 .deb 包。
 {% endnote %}
 
 使用 `sudo dpkg -i spark-store_4.3.3.2_amd64.deb` 安装，若提示缺少依赖，使用 `sudo apt install -f` 安装依赖。
 
-打开后，搜索你想要的软件，点击安装即可。其中网易云建议使用 Wine 版本。
+打开后，搜索你想要的软件，点击安装即可。其中网易云音乐建议使用 Wine 版本，其他软件都是 Linux 原生即可。
 
 
 ### 安装配置终端
@@ -235,6 +235,14 @@ zsh-syntax-highlighting 插件，语法高亮，如命令 `ls` 会显示为绿�
 zsh-autosuggestions 插件，自动补全，如输入 `ls` 后，再次输入 `l` 会自动补全为 `ls`；
 you-should-use 插件，提供一些命令的替代命令，如 `git` 提示使用 `g`。
 
+#### 设置 sudo 免密
+
+```bash
+sudo visudo
+```
+
+在文件末尾添加 `<username> ALL=(ALL) NOPASSWD: ALL`，保存退出。如果你不知道自己的用户名，可以使用 `whoami` 查看。
+
 ### 安装配置 KDE
 
 KDE 是一个桌面环境，Ubuntu 默认的桌面环境是 GNOME，KDE 是一个更加美观、更加自定义的桌面环境。
@@ -261,8 +269,153 @@ sudo apt install latte-dock
 Latte Dock 默认没有剪切板历史，可以在小部件中添加剪切板历史，之后就可以 Meta+V 查看剪切板历史了。
 {% endnote %}
 
+运行
+
+```bash
+kwriteconfig5 --file ~/.config/kwinrc --group ModifierOnlyShortcuts --key Meta "org.kde.lattedock,/Latte,org.kde.LatteDock,activateLauncherMenu"
+qdbus org.kde.KWin /KWin reconfigure
+```
+
+设置 Meta 键打开应用程序菜单。
+
 #### 系统设置
 
-快捷键——系统设置——系统设置 自定义一个 Meta+I 的快捷键，用于打开设置；
-将 Konsole 命令行终端的快捷键去掉，并在自定义快捷键中“编辑——新建——全局快捷键——命令/URL”中添加一个快捷键，设为 `Ctrl+Alt+T`，命令为 `konsole`；
+- 快捷键——系统设置——系统设置 自定义一个 `Meta+I` 的快捷键，用于打开设置；
+- 将 Konsole 命令行终端的快捷键去掉，并在自定义快捷键中“编辑——新建——全局快捷键——命令/URL”中添加一个快捷键，设为 `Ctrl+Alt+T`，命令为 `terminator`；
+- 显卡与显示器——全局缩放率，调整为 `1.5`（根据自己的显示器调整）；
 
+### 代理
+
+#### 运行 CFW
+使用的是 Clash for Windows Linux 版。解压若直接运行会提示
+
+```bash
+./cfw
+[4541:0202/125831.389604:FATAL:setuid_sandbox_host.cc(157)] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I'm aborting now. You need to make sure that /Clash for Windows-0.20.39-x64-linux/chrome-sandbox is owned by root and has mode 4755.
+[1]    4541 trace trap (core dumped)  ./cfw
+```
+
+根据提示运行
+
+```bash
+sudo chown root:root chrome-sandbox
+sudo chmod 4755 chrome-sandbox
+```
+
+即可。
+
+#### 设置代理
+
+Linux 下的代理不能像 Windows 一样设置全局代理，需要在系统设置中设置代理。其位置为“网络设置——代理——手动”，填入代理地址和端口即可（内容参照脚本）。
+
+推荐使用脚本加快捷键设置代理。KDE 下系统设置为 `kwriteconfig5 --file kioslaverc --group 'Proxy Settings' --key 'ProxyType' 1`，关闭代理为 `kwriteconfig5 --file kioslaverc --group 'Proxy Settings' --key 'ProxyType' 0`。
+
+```bash
+#!/bin/bash
+
+# 获取当前代理模式
+current_mode=$(kreadconfig5 --file kioslaverc --group 'Proxy Settings' --key 'ProxyType')
+
+# notify-send "当前代理模式为: $current_mode"
+
+if [ "$current_mode" -eq 0 ]; then
+    # 设置代理为手动模式
+    kwriteconfig5 --file kioslaverc --group 'Proxy Settings' --key 'ProxyType' 1
+    kwriteconfig5 --file kioslaverc --group 'Proxy Settings' --key 'httpProxy' 'http://127.0.0.1:7890'
+    kwriteconfig5 --file kioslaverc --group 'Proxy Settings' --key 'httpsProxy' 'http://127.0.0.1:7890'
+    kwriteconfig5 --file kioslaverc --group 'Proxy Settings' --key 'ftpProxy' 'ftp://127.0.0.1:7890'
+    kwriteconfig5 --file kioslaverc --group 'Proxy Settings' --key 'socksProxy' 'socks://127.0.0.1:7890'
+    kwriteconfig5 --file kioslaverc --group 'Proxy Settings' --key 'NoProxyFor' 'localhost,127.0.0.0/8,::1'
+    notify-send "代理已启用"
+else
+    # 关闭代理
+    kwriteconfig5 --file kioslaverc --group 'Proxy Settings' --key 'ProxyType' 0
+    notify-send "代理已禁用"
+fi
+```
+
+为此脚本在系统设置中设置快捷键即可。（系统设置——快捷键——自定义快捷键——命令/URL；编辑——新建——全局快捷键——命令/URL）
+
+#### 设置代理终端
+
+设置中启用代理后，终端不会自动使用代理，需要在终端中设置代理。有三种方法：
+
+{% tabs 设置代理方法 %}
+<!-- tab 全局永久代理 -->
+在 `~/.zshrc` 中添加
+
+```bash
+export https_proxy=http://127.0.0.1:7890
+export http_proxy=http://127.0.0.1:7890
+export all_proxy=socks5://127.0.0.1:7891
+```
+
+保存退出，输入 `source ~/.zshrc` 即可。这将会使所有终端都使用代理。
+<!-- endtab -->
+<!-- tab 临时代理 -->
+在 `~/.zshrc` 中添加
+
+```bash
+# 启动代理
+proxy () {
+  export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7891
+  echo "HTTP Proxy on"
+}
+
+# 关闭代理
+noproxy () {
+  unset http_proxy
+  unset https_proxy
+  unset all_proxy
+  echo "HTTP Proxy off"
+}
+```
+
+保存退出，输入 `source ~/.zshrc` 即可。此后在终端中输入 `proxy` 即可启用代理，输入 `noproxy` 即可关闭代理。
+<!-- endtab -->
+<!-- tab 命令代理 -->
+使用 `proxychains4` 命令对某句命令使用代理，如 `proxychains4 curl ip.sb`。不过此方法在某些情况下可能会失效。
+
+首先，
+
+```bash
+sudo apt install proxychains4
+```
+
+然后编辑 `/etc/proxychains.conf`，将最后一行的 `socks4 127.0.0.1 9050` 改为 `socks5 127.0.0.1 7890`，即可使用代理。
+<!-- endtab -->
+{% endtabs %}
+
+### Anaconda
+
+Anaconda 是一个用于科学计算的 Python 发行版，包含了许多科学计算、数据处理的库。其自带的 conda 是一个包管理工具，可以用于安装并管理 Python 包。
+安装方法如下：
+
+[清华源下载]{https://mirrors.tuna.tsinghua.edu.cn/anaconda/archive/?C=M&O=D}
+
+```bash
+bash Anacondaxxxxx.sh
+```
+
+安装过程中会提示是否将 Anaconda 添加到 PATH 中，选择 yes 即可。
+
+## 卸载
+
+卸载 Ubuntu 时，需要先删除分区，然后修复引导。
+
+可以直接进 Win 删除 Linux 所在的分区，并把 EFI 区中 Ubuntu 文件夹引导删除。
+
+## 引导修复
+
+若误操作需要恢复引导，首先修复 Win 引导，然后修复 Linux 引导，因为 Win 引导会删除覆盖 EFI 分区的所有引导项。
+
+Ubuntu 提供了 [boot-repair](https://help.ubuntu.com/community/Boot-Repair) 工具，可以帮助修复引导。
+
+首先进入安装盘，选择试用 Ubuntu，然后打开终端，输入以下命令：
+
+```bash
+sudo add-apt-repository ppa:yannubuntu/boot-repair && sudo apt update
+sudo apt install -y boot-repair && boot-repair
+```
+
+用 Recommended repair 即可。
