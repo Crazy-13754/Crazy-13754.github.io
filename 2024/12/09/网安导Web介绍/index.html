@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha256-dABdfBfUoC8vJUBOwGVdm8L9qlMWaHTIfXt+7GnZCIo=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous"></script>
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"crazy-13754.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.22.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"copycode":{"enable":true,"style":null},"fold":{"enable":true,"height":500},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":true,"pangu":true,"comments":{"style":"tabs","active":"changyan","storage":true,"lazyload":true,"nav":null,"activeClass":"changyan"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
+
+    <meta name="description" content="试讲 PHP.">
+<meta property="og:type" content="blog">
+<meta property="og:title" content="网安导Web介绍">
+<meta property="og:url" content="https://crazy-13754.github.io/2024/12/09/%E7%BD%91%E5%AE%89%E5%AF%BCWeb%E4%BB%8B%E7%BB%8D/index.html">
+<meta property="og:site_name" content="长忆似水流年">
+<meta property="og:description" content="试讲 PHP.">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://crazy-13754.github.io/images/%E7%BD%91%E5%AE%89%E5%AF%BCWeb%E4%BB%8B%E7%BB%8D/php%E6%98%AF%E6%9C%80%E5%A5%BD%E7%9A%84%E8%AF%AD%E8%A8%80.png">
+<meta property="article:published_time" content="2024-12-09T18:23:10.000Z">
+<meta property="article:modified_time" content="2025-02-01T14:43:26.243Z">
+<meta property="article:author" content="Crazy_13754">
+<meta property="article:tag" content="Web">
+<meta property="article:tag" content="网安导">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://crazy-13754.github.io/images/%E7%BD%91%E5%AE%89%E5%AF%BCWeb%E4%BB%8B%E7%BB%8D/php%E6%98%AF%E6%9C%80%E5%A5%BD%E7%9A%84%E8%AF%AD%E8%A8%80.png">
+
+
+<link rel="canonical" href="https://crazy-13754.github.io/2024/12/09/%E7%BD%91%E5%AE%89%E5%AF%BCWeb%E4%BB%8B%E7%BB%8D/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://crazy-13754.github.io/2024/12/09/%E7%BD%91%E5%AE%89%E5%AF%BCWeb%E4%BB%8B%E7%BB%8D/","path":"2024/12/09/网安导Web介绍/","title":"网安导Web介绍"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>网安导Web介绍 | 长忆似水流年</title>
+  
+
+
+
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">长忆似水流年</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">Crazy_13754's Blog</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#http"><span class="nav-number">1.</span> <span class="nav-text">HTTP</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#url-%E5%92%8C-uri"><span class="nav-number">1.1.</span> <span class="nav-text">URL 和 URI</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#php-%E4%BB%8B%E7%BB%8D"><span class="nav-number">2.</span> <span class="nav-text">PHP 介绍</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#php-%E7%AE%80%E4%BB%8B"><span class="nav-number">3.</span> <span class="nav-text">PHP 简介</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E8%A3%85-php"><span class="nav-number">4.</span> <span class="nav-text">安装 PHP</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%85-apache2"><span class="nav-number">4.1.</span> <span class="nav-text">安装 Apache2</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%85-php"><span class="nav-number">4.2.</span> <span class="nav-text">安装 PHP</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#htaccess-%E6%96%87%E4%BB%B6"><span class="nav-number">4.3.</span> <span class="nav-text">.htaccess 文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%85%8D%E7%BD%AE-apache2"><span class="nav-number">4.4.</span> <span class="nav-text">配置 Apache2</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%85%8D%E7%BD%AE%E8%99%9A%E6%8B%9F%E4%B8%BB%E6%9C%BA%E4%B8%8D%E9%87%8D%E8%A6%81"><span class="nav-number">4.5.</span> <span class="nav-text">配置虚拟主机（不重要）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#php-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95"><span class="nav-number">5.</span> <span class="nav-text">PHP 基础语法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#php-%E6%A0%87%E8%AE%B0"><span class="nav-number">5.1.</span> <span class="nav-text">PHP 标记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%98%E9%87%8F%E5%92%8C%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B"><span class="nav-number">5.2.</span> <span class="nav-text">变量和数据类型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%A7%E5%88%B6%E7%BB%93%E6%9E%84"><span class="nav-number">5.3.</span> <span class="nav-text">控制结构</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%87%BD%E6%95%B0"><span class="nav-number">5.4.</span> <span class="nav-text">函数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A1%A8%E5%8D%95%E5%A4%84%E7%90%86"><span class="nav-number">5.5.</span> <span class="nav-text">表单处理</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#get"><span class="nav-number">5.5.1.</span> <span class="nav-text">$_GET</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#post"><span class="nav-number">5.5.2.</span> <span class="nav-text">$_POST</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#request"><span class="nav-number">5.5.3.</span> <span class="nav-text">$_REQUEST</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%9E%E6%8E%A5"><span class="nav-number">5.6.</span> <span class="nav-text">数据库连接</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%87%E4%BB%B6%E6%93%8D%E4%BD%9C"><span class="nav-number">5.7.</span> <span class="nav-text">文件操作</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%94%99%E8%AF%AF%E5%A4%84%E7%90%86"><span class="nav-number">5.8.</span> <span class="nav-text">错误处理</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81-web-%E6%94%BB%E5%87%BB"><span class="nav-number">6.</span> <span class="nav-text">常见 WEB 攻击</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#xss-%E6%94%BB%E5%87%BB"><span class="nav-number">6.1.</span> <span class="nav-text">XSS 攻击</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#php-%E6%94%BB%E5%87%BB"><span class="nav-number">6.2.</span> <span class="nav-text">PHP 攻击</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#php-%E6%AF%94%E8%BE%83"><span class="nav-number">6.2.1.</span> <span class="nav-text">PHP 比较</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#php-%E6%B3%A8%E5%85%A5"><span class="nav-number">6.2.2.</span> <span class="nav-text">PHP 注入</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#php-%E4%BB%A3%E7%A0%81%E6%89%A7%E8%A1%8C"><span class="nav-number">6.2.3.</span> <span class="nav-text">PHP 代码执行</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#php-%E5%8F%98%E9%87%8F%E8%A6%86%E7%9B%96"><span class="nav-number">6.2.4.</span> <span class="nav-text">PHP 变量覆盖</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#php-%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96"><span class="nav-number">6.2.5.</span> <span class="nav-text">PHP 反序列化</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#php-%E4%BC%AA%E5%8D%8F%E8%AE%AE"><span class="nav-number">6.2.6.</span> <span class="nav-text">PHP 伪协议</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#sql-%E6%B3%A8%E5%85%A5"><span class="nav-number">6.3.</span> <span class="nav-text">SQL 注入</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Crazy_13754"
+      src="/uploads/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Crazy_13754</p>
+  <div class="site-description" itemprop="description">繁花落尽终有时，静看晨昏换流年。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">4</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="cc-license animated" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" class="cc-opacity" rel="noopener" target="_blank"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></a>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+        <div class="pjax">
+        </div>
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://crazy-13754.github.io/2024/12/09/%E7%BD%91%E5%AE%89%E5%AF%BCWeb%E4%BB%8B%E7%BB%8D/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/uploads/avatar.jpg">
+      <meta itemprop="name" content="Crazy_13754">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="长忆似水流年">
+      <meta itemprop="description" content="繁花落尽终有时，静看晨昏换流年。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="网安导Web介绍 | 长忆似水流年">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          网安导Web介绍
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2024-12-09 18:23:10" itemprop="dateCreated datePublished" datetime="2024-12-09T18:23:10+00:00">2024-12-09</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2025-02-01 14:43:26" itemprop="dateModified" datetime="2025-02-01T14:43:26+00:00">2025-02-01</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Web/" itemprop="url" rel="index"><span itemprop="name">Web</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Changyan：</span>
+    
+    <a title="网安导Web介绍" href="/2024/12/09/%E7%BD%91%E5%AE%89%E5%AF%BCWeb%E4%BB%8B%E7%BB%8D/#SOHUCS" itemprop="discussionUrl">
+      <span id="sourceId::6468ff55f901f47a112eea04b46fb2de" class="cy_cmt_count" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.9k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>18 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>试讲 PHP.</p>
+<span id="more"></span>
+<p>事先声明，我不到 24h
+前才知道要讲，所以这个文档可能会有很多错误，还请见谅。</p>
+<p>默认已经学会了网络基础、HTML、CSS、JavaScript。</p>
+<h2 id="http">HTTP</h2>
+<p>HTTP（Hypertext Transfer
+Protocol）是一种用于传输超文本的应用层协议。HTTP 是 Web 的基础，用于在
+Web 浏览器和 Web 服务器之间传输数据。HTTP
+是无状态的，即每个请求都是独立的，服务器不会保存任何关于客户端的信息。HTTP
+使用 TCP 协议作为传输层协议，端口号为 80。</p>
+<p>HTTP
+协议内容主要包括请求报文和响应报文。请求报文由请求行、请求头和请求体组成，用于向服务器发送请求。响应报文由状态行、响应头和响应体组成，用于向客户端发送响应。</p>
+<p>HTTP 请求方法有多种，如 GET、POST、PUT、DELETE 等。GET
+方法用于请求数据，POST 方法用于提交数据，PUT 方法用于更新数据，DELETE
+方法用于删除数据。</p>
+<p>HTTP 状态码用于表示请求的处理结果，如 200 OK（请求成功）、404 Not
+Found（请求的资源不存在）、500 Internal Server
+Error（服务器内部错误）等。</p>
+<p>HTTP 头部用于传输请求和响应的元数据，如
+<code>Content-Type</code>（内容类型）、<code>Content-Length</code>（内容长度）、<code>User-Agent</code>（用户代理）等。</p>
+<p>HTTP Cookie 用于在客户端存储会话信息，如用户
+ID、用户名、购物车信息等。Cookie
+由服务器发送给客户端，客户端在后续请求中携带 Cookie，服务器根据 Cookie
+识别用户。</p>
+<p>HTTP 缓存用于缓存 Web 页面，减少网络传输时间。HTTP
+缓存分为强缓存和协商缓存，强缓存通过 <code>Cache-Control</code> 和
+<code>Expires</code> 头部控制，协商缓存通过 <code>Last-Modified</code>
+和 <code>ETag</code> 头部控制。</p>
+<h3 id="url-和-uri">URL 和 URI</h3>
+<p>URL（Uniform Resource Locator，统一资源定位符）是
+URI（统一资源标识符）的一种，用于标识 Web 资源的位置。URL
+是互联网上资源的地址，通过 URL 可以访问特定的资源。</p>
+<p>一个完整的 URL 由以下几部分组成：</p>
+<ol type="1">
+<li>方案（Scheme）：指定访问资源所使用的协议，例如 http、https、ftp
+等。</li>
+<li>主机（Host）：指定资源所在的服务器的域名或 IP 地址。</li>
+<li>端口（Port）：指定访问资源所使用的端口号（可选）。</li>
+<li>路径（Path）：指定资源在服务器上的具体位置。</li>
+<li>查询字符串（Query）：提供额外的参数，用于传递给服务器（可选）。</li>
+<li>片段标识符（Fragment）：指定资源中的某个部分（可选）。</li>
+</ol>
+<p>例如：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Scheme :// hostname[:port] / path / [;parameters][?query]#fragment</span><br><span class="line"></span><br><span class="line">http://www.example.com/path/to/resource;param1=value1;param2=value2?query1=value1&amp;query2=value2#fragment</span><br></pre></td></tr></table></figure>
+<p>param 一般不用，或者用也是用 <code>.htaccess</code>
+重写，一般不考虑。</p>
+<p>URI 则是身份标识符，用于标识资源的位置。URI 包括 URL 和
+URN（统一资源名称）两种。URL 用于定位资源，URN
+用于命名资源（了解即可）。</p>
+<h2 id="php-介绍">PHP 介绍</h2>
+<p>PHP（Hypertext
+Preprocessor）是一种广泛使用的开源服务器端脚本语言，尤其适用于Web开发。它最初由Rasmus
+Lerdorf于1994年创建，旨在简化网页开发过程。PHP可以嵌入到HTML中，并与多种数据库集成，最常用的是MySQL。其灵活性、易学性和强大的社区支持使得PHP成为开发动态网页和Web应用程序的首选语言之一。PHP代码在服务器上执行，生成的HTML发送到客户端，从而实现网页的动态交互。它广泛应用于各种Web开发项目，包括内容管理系统、电子商务平台和社交媒体网站。</p>
+<p>人们常说：</p>
+<blockquote class="blockquote-center">
+<p>PHP 是世界上最好的语言。</p>
+
+</blockquote>
+<p>最早出现在2001年7月的PHP文档中："PHP is the best language for web
+programming, but what about other languages?"</p>
+<p>随后变成了PHP的标志性语句，被广泛传播。</p>
+<center>
+<img data-src="/images/网安导Web介绍/php是最好的语言.png"
+alt="php是最好的语言" /> <em>图 1: php是最好的语言</em>
+</center>
+<p>PHP特别适合于 Web 开发，并且可以嵌入到 HTML 中。PHP 语法借鉴了
+C、Java 和 Perl，易于学习和使用。</p>
+<h2 id="php-简介">PHP 简介</h2>
+<p>PHP 是一种服务器端脚本语言，主要用于开发动态和交互性强的 Web
+应用。PHP 可以与多种数据库系统（如
+MySQL、PostgreSQL）集成，并且支持多种协议（如 HTTP、HTTPS、FTP）。</p>
+<h2 id="安装-php">安装 PHP</h2>
+<p>在开始使用 PHP 之前，需要先安装 PHP 解释器。以下是安装 PHP
+的步骤：</p>
+<div class="tabs" id="安装-php"><ul class="nav-tabs"><li class="tab active"><a href="#安装-php-1">Linux（推荐）</a></li><li class="tab"><a href="#安装-php-2">Windows</a></li><li class="tab"><a href="#安装-php-3">macOS</a></li></ul><div class="tab-content"><div class="tab-pane active" id="安装-php-1"><p>我们使用 Apache2 + PHP 的组合搭建本地环境。可选的还有 Nginx +
+PHP、Lighttpd + PHP 等。</p>
+<p>Apache2 是一个开源的 Web 服务器，用于在本地搭建 Web 开发环境。PHP
+是一种服务器端脚本语言，用于处理 Web 请求和生成动态内容。</p>
+<h3 id="安装-apache2">安装 Apache2</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt update <span class="comment"># 更新软件包列表</span></span><br><span class="line"><span class="built_in">sudo</span> apt install apache2 <span class="comment"># 安装 Apache2</span></span><br><span class="line"><span class="built_in">sudo</span> systemctl start apache2 <span class="comment"># 启动 Apache2</span></span><br><span class="line"><span class="built_in">sudo</span> systemctl <span class="built_in">enable</span> apache2 <span class="comment"># 设置 Apache2 开机自启</span></span><br></pre></td></tr></table></figure>
+<h3 id="安装-php">安装 PHP</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt install php libapache2-mod-php php-mysql php-cli php-curl php-gd php-mbstring php-xml php-zip <span class="comment"># 安装 PHP 和相关扩展</span></span><br><span class="line"><span class="built_in">sudo</span> systemctl restart apache2 <span class="comment"># 重启 Apache2</span></span><br></pre></td></tr></table></figure>
+<p>完成后，在浏览器中访问 <code>http://localhost</code>，如果看到
+Apache2 的默认页面，则说明安装成功。</p>
+<p>在 <code>/var/www/html</code> 目录下创建一个 PHP 文件，如
+<code>index.php</code>，并输入以下内容：</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="title function_ invoke__">phpinfo</span>();</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
+<p>然后在浏览器中访问 <code>http://localhost/index.php</code>，如果看到
+PHP 的信息页面，则说明 PHP 安装成功。</p>
+<h3 id="htaccess-文件"><code>.htaccess</code> 文件</h3>
+<p><code>.htaccess</code> 是 Apache2
+的配置文件，用于配置网站的访问权限、重定向、错误处理等。我们可以通过修改
+<code>.htaccess</code> 文件来配置 Apache2 的行为。</p>
+<p>例如，我们可以通过 <code>.htaccess</code> 文件禁止目录列表、重定向
+URL、设置错误页面等。</p>
+<p>例如，我们可以禁止对 <code>index.php</code> 文件的访问：</p>
+<figure class="highlight apache"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">&lt;Files <span class="string">&quot;index.php&quot;</span>&gt;</span></span><br><span class="line">    <span class="attribute">Order</span> <span class="literal">Allow</span>,<span class="literal">Deny</span></span><br><span class="line">    <span class="attribute">Deny</span> from <span class="literal">all</span></span><br><span class="line"><span class="section">&lt;/Files&gt;</span></span><br></pre></td></tr></table></figure>
+<h3 id="配置-apache2">配置 Apache2</h3>
+<p>Apache2 的配置文件位于 <code>/etc/apache2</code> 目录下，主要包括
+<code>apache2.conf</code>、<code>ports.conf</code>、<code>sites-available</code>
+和 <code>sites-enabled</code> 等文件。</p>
+<ul>
+<li><code>apache2.conf</code>：Apache2 的主配置文件。</li>
+<li><code>ports.conf</code>：端口配置文件。</li>
+<li><code>sites-available</code>：站点配置文件目录。</li>
+<li><code>sites-enabled</code>：启用的站点配置文件目录。</li>
+</ul>
+<p>我们可以通过修改配置文件来配置 Apache2 的虚拟主机、目录、模块等。</p>
+<h3 id="配置虚拟主机不重要">配置虚拟主机（不重要）</h3>
+<p>虚拟主机是 Apache2
+的一个重要功能，用于在同一台服务器上托管多个网站。每个虚拟主机都有自己的域名、目录和配置。</p>
+<p>我们可以通过配置虚拟主机来实现多个网站的托管，提高服务器的利用率。</p>
+<p>同一主机解析不同链接的教程较多，本处我们只写怎么让不同端口对应不同虚拟主机。</p>
+<p><strong>配置多端口虚拟主机：</strong></p>
+<p>我们这里搞个例子，让 <code>3000</code> 端口和 <code>3001</code>
+端口指向不同的目录。</p>
+<p>首先，我们需要在 <code>/etc/apache2/sites-available</code>
+目录下创建两个配置文件，如 <code>site1.conf</code> 和
+<code>site2.conf</code>。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> <span class="built_in">cp</span> /etc/apache2/sites-available/000-default.conf /etc/apache2/sites-available/site1.conf</span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">cp</span> /etc/apache2/sites-available/000-default.conf /etc/apache2/sites-available/site2.conf</span><br></pre></td></tr></table></figure>
+<p>然后，我们需要编辑这两个配置文件，分别配置虚拟主机的域名、目录和日志。</p>
+<figure class="highlight apache"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># site1.conf</span></span><br><span class="line"><span class="section">&lt;VirtualHost *<span class="number">:3000</span>&gt;</span></span><br><span class="line">    <span class="attribute">ServerAdmin</span> webmaster@localhost</span><br><span class="line">    <span class="attribute">DocumentRoot</span> /var/www/site1</span><br><span class="line">    <span class="attribute">ErrorLog</span> <span class="variable">$&#123;APACHE_LOG_DIR&#125;</span>/site1-error.log</span><br><span class="line">    <span class="attribute">CustomLog</span> <span class="variable">$&#123;APACHE_LOG_DIR&#125;</span>/site1-access.log combined</span><br><span class="line"><span class="section">&lt;/VirtualHost&gt;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># site2.conf</span></span><br><span class="line"><span class="section">&lt;VirtualHost *<span class="number">:3001</span>&gt;</span></span><br><span class="line">    <span class="attribute">ServerAdmin</span> webmaster@localhost</span><br><span class="line">    <span class="attribute">DocumentRoot</span> /var/www/site2</span><br><span class="line">    <span class="attribute">ErrorLog</span> <span class="variable">$&#123;APACHE_LOG_DIR&#125;</span>/site2-error.log</span><br><span class="line">    <span class="attribute">CustomLog</span> <span class="variable">$&#123;APACHE_LOG_DIR&#125;</span>/site2-access.log combined</span><br><span class="line"><span class="section">&lt;/VirtualHost&gt;</span></span><br></pre></td></tr></table></figure>
+<p>接着，我们需要启用这两个虚拟主机，并重启 Apache2 服务。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> a2ensite site1.conf</span><br><span class="line"><span class="built_in">sudo</span> a2ensite site2.conf</span><br><span class="line"><span class="built_in">sudo</span> systemctl restart apache2</span><br></pre></td></tr></table></figure>
+<p>最后，我们需要在 <code>/var/www</code> 目录下创建 <code>site1</code>
+和 <code>site2</code> 目录，并在这两个目录下创建一个
+<code>index.html</code> 文件。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> <span class="built_in">mkdir</span> /var/www/site1</span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">mkdir</span> /var/www/site2</span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">echo</span> <span class="string">&quot;Site 1&quot;</span> &gt; /var/www/site1/index.html</span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">echo</span> <span class="string">&quot;Site 2&quot;</span> &gt; /var/www/site2/index.html</span><br></pre></td></tr></table></figure>
+<p>完成后，在浏览器中访问 <code>http://localhost:3000</code> 和
+<code>http://localhost:3001</code>，分别看到 <code>Site 1</code> 和
+<code>Site 2</code> 的内容，则说明虚拟主机配置成功。</p></div><div class="tab-pane" id="安装-php-2"><p>在 Windows 上安装 PHP 有多种方法，如使用 XAMPP、WampServer、EasyPHP
+等。这些工具集成了 Apache、MySQL 和 PHP，可以一键安装。</p>
+<p>我们这里只介绍手动安装 PHP 的方法：</p>
+<ol type="1">
+<li>下载 PHP 安装包：<a
+target="_blank" rel="noopener" href="https://windows.php.net/download/">https://windows.php.net/download/</a></li>
+<li>解压安装包到指定目录</li>
+<li>配置环境变量</li>
+</ol></div><div class="tab-pane" id="安装-php-3"><p>在 macOS 中安装 PHP 非常简单，只需要使用 Homebrew 即可：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew install php</span><br></pre></td></tr></table></figure></div></div></div>
+<h2 id="php-基础语法">PHP 基础语法</h2>
+<h3 id="php-标记">PHP 标记</h3>
+<p>我们先得知道 HTML 是怎么传给用户并显示的。</p>
+<ol type="1">
+<li>用户输入 URL，浏览器向服务器发送请求。</li>
+<li>服务器接收请求，解析 URL，返回对应的 HTML 文件。</li>
+<li>浏览器接收 HTML 文件，解析 HTML 文件，显示页面。</li>
+</ol>
+<p>而 PHP 是在服务器上执行的，所以我们可以在 HTML 文件中嵌入 PHP
+代码，然后由服务器解析 PHP 代码，生成 HTML 文件，最后返回给浏览器。</p>
+<p>PHP 脚本可以放在文档中的任何位置，但是 PHP
+脚本会在服务器上解析之后再发送到浏览器。PHP 脚本以 <code>&lt;?php</code>
+开始，以 <code>?&gt;</code> 结束。</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">&lt;!DOCTYPE html&gt;</span><br><span class="line">&lt;html&gt;</span><br><span class="line">&lt;head&gt;</span><br><span class="line">    &lt;title&gt;PHP 示例&lt;/title&gt;</span><br><span class="line">&lt;/head&gt;</span><br><span class="line">&lt;body&gt;</span><br><span class="line">    &lt;h1&gt;<span class="meta">&lt;?php</span> <span class="keyword">echo</span> <span class="string">&quot;Hello, World!&quot;</span>; <span class="meta">?&gt;</span>&lt;/h1&gt;</span><br><span class="line">&lt;/body&gt;</span><br><span class="line">&lt;/html&gt;</span><br></pre></td></tr></table></figure>
+<p>PHP 文件的默认文件扩展名是 <code>.php</code>。</p>
+<p>在同一个文件中，多个 PHP 代码块将共享相同的作用域。</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">&lt;!DOCTYPE html&gt;</span><br><span class="line">&lt;html&gt;</span><br><span class="line">&lt;head&gt;</span><br><span class="line">    &lt;title&gt;PHP 示例&lt;/title&gt;</span><br><span class="line">&lt;/head&gt;</span><br><span class="line">&lt;body&gt;</span><br><span class="line">    <span class="meta">&lt;?php</span></span><br><span class="line">    <span class="comment">// 第一个 PHP 代码块</span></span><br><span class="line">    <span class="variable">$greeting</span> = <span class="string">&quot;Hello, World!&quot;</span>;</span><br><span class="line">    <span class="meta">?&gt;</span></span><br><span class="line"></span><br><span class="line">    &lt;h1&gt;<span class="meta">&lt;?php</span> <span class="keyword">echo</span> <span class="variable">$greeting</span>; <span class="meta">?&gt;</span>&lt;/h1&gt;</span><br><span class="line"></span><br><span class="line">    <span class="meta">&lt;?php</span></span><br><span class="line">    <span class="comment">// 第二个 PHP 代码块</span></span><br><span class="line">    <span class="variable">$greeting</span> = <span class="string">&quot;Hello, PHP!&quot;</span>;</span><br><span class="line">    <span class="meta">?&gt;</span></span><br><span class="line"></span><br><span class="line">    &lt;h2&gt;<span class="meta">&lt;?php</span> <span class="keyword">echo</span> <span class="variable">$greeting</span>; <span class="meta">?&gt;</span>&lt;/h2&gt;</span><br><span class="line">&lt;/body&gt;</span><br><span class="line">&lt;/html&gt;</span><br></pre></td></tr></table></figure>
+<h3 id="变量和数据类型">变量和数据类型</h3>
+<p>PHP 是一种解释型语言，因此，它写起来和我们熟悉的 JavaScript
+很像。</p>
+<p>PHP 中的变量以 <code>$</code>
+符号开头，后跟变量名。变量名区分大小写。PHP
+支持多种数据类型，包括字符串、整数、浮点数、布尔值、数组和对象。</p>
+<div class="note warning"><p>请不要忘记变量名以 <code>_</code>
+开头也是合法的。否则会有不幸是事情发生。</p>
+</div>
+<p>PHP 中的变量不需要显式声明数据类型，PHP
+会根据变量的值自动确定数据类型。</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="variable">$array</span> = <span class="keyword">array</span>(<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>);</span><br><span class="line"><span class="variable">$string</span> = <span class="title function_ invoke__">implode</span>(<span class="string">&quot;, &quot;</span>, <span class="variable">$array</span>); <span class="comment">// 数组转换为字符串</span></span><br><span class="line"><span class="keyword">echo</span> <span class="variable">$string</span>; <span class="comment">// 输出: 1, 2, 3</span></span><br><span class="line"></span><br><span class="line"><span class="variable">$array</span> = <span class="title function_ invoke__">explode</span>(<span class="string">&quot;, &quot;</span>, <span class="variable">$string</span>); <span class="comment">// 字符串转换为数组</span></span><br><span class="line"><span class="title function_ invoke__">print_r</span>(<span class="variable">$array</span>); <span class="comment">// 输出: Array ( [0] =&gt; 1 [1] =&gt; 2 [2] =&gt; 3 )</span></span><br><span class="line"><span class="meta">?&gt;</span></span><br><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="variable">$true</span> = <span class="literal">true</span>;</span><br><span class="line"><span class="variable">$false</span> = <span class="literal">false</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">echo</span> <span class="variable">$true</span>; <span class="comment">// 输出: 1</span></span><br><span class="line"><span class="keyword">echo</span> <span class="variable">$false</span>; <span class="comment">// 输出: (空)</span></span><br><span class="line"></span><br><span class="line"><span class="variable">$sum</span> = <span class="variable">$true</span> + <span class="number">10</span>; <span class="comment">// 布尔值自动转换为数字</span></span><br><span class="line"><span class="keyword">echo</span> <span class="variable">$sum</span>; <span class="comment">// 输出: 11</span></span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
+<h3 id="控制结构">控制结构</h3>
+<p>PHP
+支持多种控制结构，如条件语句（<code>if...else</code>）、循环语句（<code>for</code>、<code>while</code>）、跳转语句（<code>break</code>、<code>continue</code>）等。</p>
+<h3 id="函数">函数</h3>
+<p>PHP
+内置了大量的函数，如字符串处理函数、数组处理函数、日期处理函数等。此外，PHP
+还支持用户自定义函数。</p>
+<p>常见函数有：</p>
+<ol type="1">
+<li>字符串处理函数：<code>strlen()</code>、<code>subpos()</code>、<code>str_replace()</code>
+等。</li>
+<li>数组处理函数：<code>count()</code>（统计元素数）、<code>array_push()</code>（向数组末尾添加元素）、<code>array_merge()</code>、<code>in_array</code>（检查数组中是否存在某个值）
+等。</li>
+<li>日期处理函数：<code>date()</code>、<code>time()</code>、<code>strtotime()</code>
+等。</li>
+<li>文件处理函数：<code>file_get_contents()</code>、<code>file_put_contents()</code>、<code>fopen()</code>、<code>fclose()</code>
+等。</li>
+<li>数据库处理函数：<code>mysqli_connect()</code>、<code>mysqli_query()</code>、<code>mysqli_fetch_array()</code>
+等。</li>
+<li>错误处理函数：<code>die()</code>、<code>trigger_error()</code>、<code>set_error_handler()</code>
+等。</li>
+<li>其他函数：<code>var_dump()</code>（打印变量的类型和值）、<code>phpinfo()</code>（显示
+PHP 信息）、<code>header()</code>（发送原始 HTTP
+头）、<code>isset()</code>（检查变量是否已设置）、<code>empty()</code>（检查变量是否为空）、<code>unset()</code>（销毁变量）等。</li>
+</ol>
+<p>此外，作为基础内容，我们还需要了解正则表达式。</p>
+<h3 id="表单处理">表单处理</h3>
+<p>PHP
+可以处理表单数据，包括获取表单数据、验证表单数据、过滤表单数据等。我们可以使用
+<code>$_GET</code>、<code>$_POST</code>、<code>$_REQUEST</code>
+全局数组来获取表单数据。</p>
+<p>我们先介绍这三个全局数组：</p>
+<h4 id="get"><code>$_GET</code></h4>
+<p><code>$_GET</code> 是一个全局关联数组，包含 URL
+参数的键值对。<code>$_GET</code> 变量用于收集表单数据，通过 URL
+参数传递给页面。</p>
+<figure class="highlight html"><figcaption><span>get.html</span></figcaption><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;!DOCTYPE <span class="keyword">html</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">html</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">head</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">title</span>&gt;</span>GET 示例<span class="tag">&lt;/<span class="name">title</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">        <span class="keyword">function</span> <span class="title function_">submitForm</span>(<span class="params">event</span>) &#123;</span></span><br><span class="line"><span class="language-javascript">            event.<span class="title function_">preventDefault</span>(); <span class="comment">// 阻止表单默认提交行为</span></span></span><br><span class="line"><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">            <span class="keyword">var</span> xhr = <span class="keyword">new</span> <span class="title class_">XMLHttpRequest</span>();</span></span><br><span class="line"><span class="language-javascript">            <span class="keyword">var</span> name = <span class="variable language_">document</span>.<span class="title function_">getElementById</span>(<span class="string">&quot;name&quot;</span>).<span class="property">value</span>;</span></span><br><span class="line"><span class="language-javascript">            <span class="keyword">var</span> age = <span class="variable language_">document</span>.<span class="title function_">getElementById</span>(<span class="string">&quot;age&quot;</span>).<span class="property">value</span>;</span></span><br><span class="line"><span class="language-javascript">            <span class="keyword">var</span> url = <span class="string">&quot;process_get.php?name=&quot;</span> + <span class="built_in">encodeURIComponent</span>(name) + <span class="string">&quot;&amp;age=&quot;</span> + <span class="built_in">encodeURIComponent</span>(age);</span></span><br><span class="line"><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">            xhr.<span class="title function_">open</span>(<span class="string">&quot;GET&quot;</span>, url, <span class="literal">true</span>);</span></span><br><span class="line"><span class="language-javascript">            xhr.<span class="property">onreadystatechange</span> = <span class="keyword">function</span>(<span class="params"></span>) &#123;</span></span><br><span class="line"><span class="language-javascript">                <span class="keyword">if</span> (xhr.<span class="property">readyState</span> == <span class="number">4</span> &amp;&amp; xhr.<span class="property">status</span> == <span class="number">200</span>) &#123;</span></span><br><span class="line"><span class="language-javascript">                    <span class="variable language_">document</span>.<span class="title function_">getElementById</span>(<span class="string">&quot;result&quot;</span>).<span class="property">innerHTML</span> = xhr.<span class="property">responseText</span>;</span></span><br><span class="line"><span class="language-javascript">                &#125;</span></span><br><span class="line"><span class="language-javascript">            &#125;;</span></span><br><span class="line"><span class="language-javascript">            xhr.<span class="title function_">send</span>();</span></span><br><span class="line"><span class="language-javascript">        &#125;</span></span><br><span class="line"><span class="language-javascript">    </span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">head</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">body</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">form</span> <span class="attr">onsubmit</span>=<span class="string">&quot;submitForm(event)&quot;</span>&gt;</span></span><br><span class="line">        Name: <span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;text&quot;</span> <span class="attr">id</span>=<span class="string">&quot;name&quot;</span> <span class="attr">name</span>=<span class="string">&quot;name&quot;</span>&gt;</span></span><br><span class="line">        Age: <span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;text&quot;</span> <span class="attr">id</span>=<span class="string">&quot;age&quot;</span> <span class="attr">name</span>=<span class="string">&quot;age&quot;</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;submit&quot;</span> <span class="attr">value</span>=<span class="string">&quot;Submit&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">form</span>&gt;</span></span><br><span class="line"></span><br><span class="line">    <span class="tag">&lt;<span class="name">div</span> <span class="attr">id</span>=<span class="string">&quot;result&quot;</span>&gt;</span><span class="tag">&lt;/<span class="name">div</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">body</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">html</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight php"><figcaption><span>process_get.php</span></figcaption><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="variable">$name</span> = <span class="variable">$_GET</span>[<span class="string">&#x27;name&#x27;</span>];</span><br><span class="line"><span class="variable">$age</span> = <span class="variable">$_GET</span>[<span class="string">&#x27;age&#x27;</span>];</span><br><span class="line"></span><br><span class="line"><span class="keyword">echo</span> <span class="string">&quot;Name: &quot;</span> . <span class="title function_ invoke__">htmlspecialchars</span>(<span class="variable">$name</span>) . <span class="string">&quot;&lt;br&gt;&quot;</span>;</span><br><span class="line"><span class="keyword">echo</span> <span class="string">&quot;Age: &quot;</span> . <span class="title function_ invoke__">htmlspecialchars</span>(<span class="variable">$age</span>);</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
+<p>上面的 PHP 脚本可以使用 <code>?name=a&amp;age=13</code>
+的方式传递参数并获取返回值。</p>
+<h4 id="post"><code>$_POST</code></h4>
+<p><code>$_POST</code>
+是一个全局关联数组，包含表单数据的键值对。<code>$_POST</code>
+变量用于收集表单数据，通过 HTTP POST 方法传递给页面。</p>
+<p>例子与 <code>$_GET</code> 类似，只是将 <code>GET</code> 改为
+<code>POST</code>。</p>
+<h4 id="request"><code>$_REQUEST</code></h4>
+<p><code>$_REQUEST</code> 是一个全局关联数组，包含
+<code>$_GET</code>、<code>$_POST</code> 和 <code>$_COOKIE</code>
+的内容。<code>$_REQUEST</code> 变量用于收集表单数据，通过
+<code>GET</code> 或 <code>POST</code>
+方法传递给页面。虽然它更加简单，但明确使用 <code>$_GET</code> 或
+<code>$_POST</code> 更安全、更清晰。</p>
+<p>例如，在上面的例子中，我们可以使用 <code>$_REQUEST</code> 替换
+<code>$_GET</code>。 <figure class="highlight php"><figcaption><span>process_request.php</span></figcaption><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="variable">$name</span> = <span class="variable">$_REQUEST</span>[<span class="string">&#x27;name&#x27;</span>];</span><br><span class="line"><span class="variable">$age</span> = <span class="variable">$_REQUEST</span>[<span class="string">&#x27;age&#x27;</span>];</span><br><span class="line"></span><br><span class="line"><span class="keyword">echo</span> <span class="string">&quot;Name: &quot;</span> . <span class="title function_ invoke__">htmlspecialchars</span>(<span class="variable">$name</span>) . <span class="string">&quot;&lt;br&gt;&quot;</span>;</span><br><span class="line"><span class="keyword">echo</span> <span class="string">&quot;Age: &quot;</span> . <span class="title function_ invoke__">htmlspecialchars</span>(<span class="variable">$age</span>);</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure></p>
+<h3 id="数据库连接">数据库连接</h3>
+<p>PHP 可以连接多种数据库系统，如 MySQL、PostgreSQL、SQLite 等。PHP
+提供了多种数据库操作函数，如
+<code>mysqli_connect()</code>、<code>mysqli_query()</code>、<code>mysqli_fetch_array()</code>
+等。</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">CREATE</span> DATABASE example_db;</span><br><span class="line"></span><br><span class="line">USE example_db;</span><br><span class="line"></span><br><span class="line"><span class="keyword">CREATE TABLE</span> users (</span><br><span class="line">    id <span class="type">INT</span> AUTO_INCREMENT <span class="keyword">PRIMARY KEY</span>,</span><br><span class="line">    name <span class="type">VARCHAR</span>(<span class="number">50</span>) <span class="keyword">NOT NULL</span>,</span><br><span class="line">    age <span class="type">INT</span> <span class="keyword">NOT NULL</span></span><br><span class="line">);</span><br></pre></td></tr></table></figure>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">INSERT INTO</span> users (name, age) <span class="keyword">VALUES</span> (<span class="string">&#x27;dx3qOb&#x27;</span>, <span class="number">19</span>);</span><br><span class="line"><span class="keyword">INSERT INTO</span> users (name, age) <span class="keyword">VALUES</span> (<span class="string">&#x27;jiuhao47&#x27;</span>, <span class="number">46</span>);</span><br><span class="line"><span class="keyword">INSERT INTO</span> users (name, age) <span class="keyword">VALUES</span> (<span class="string">&#x27;mmm&#x27;</span>, <span class="number">20</span>);</span><br></pre></td></tr></table></figure>
+<figure class="highlight php"><figcaption><span>db.php</span></figcaption><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="title function_ invoke__">error_reporting</span>(E_ALL);</span><br><span class="line"><span class="title function_ invoke__">ini_set</span>(<span class="string">&#x27;display_errors&#x27;</span>, <span class="number">1</span>);</span><br><span class="line"></span><br><span class="line"><span class="variable">$servername</span> = <span class="string">&quot;localhost&quot;</span>;</span><br><span class="line"><span class="variable">$username</span> = <span class="string">&quot;root&quot;</span>;</span><br><span class="line"><span class="variable">$password</span> = <span class="string">&quot;13754&quot;</span>;</span><br><span class="line"><span class="variable">$dbname</span> = <span class="string">&quot;example_db&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 创建连接</span></span><br><span class="line"><span class="variable">$conn</span> = <span class="keyword">new</span> <span class="title function_ invoke__">mysqli</span>(<span class="variable">$servername</span>, <span class="variable">$username</span>, <span class="variable">$password</span>, <span class="variable">$dbname</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 检查连接</span></span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$conn</span>-&gt;connect_error) &#123;</span><br><span class="line">    <span class="keyword">die</span>(<span class="string">&quot;连接失败: &quot;</span> . <span class="variable">$conn</span>-&gt;connect_error);</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;连接成功&lt;br&gt;&quot;</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 执行查询</span></span><br><span class="line"><span class="variable">$sql</span> = <span class="string">&quot;SELECT id, name, age FROM users&quot;</span>;</span><br><span class="line"><span class="variable">$result</span> = <span class="variable">$conn</span>-&gt;<span class="title function_ invoke__">query</span>(<span class="variable">$sql</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$result</span> === <span class="literal">false</span>) &#123;</span><br><span class="line">    <span class="keyword">die</span>(<span class="string">&quot;查询失败: &quot;</span> . <span class="variable">$conn</span>-&gt;error);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$result</span>-&gt;num_rows &gt; <span class="number">0</span>) &#123;</span><br><span class="line">    <span class="comment">// 输出数据</span></span><br><span class="line">    <span class="keyword">while</span>(<span class="variable">$row</span> = <span class="variable">$result</span>-&gt;<span class="title function_ invoke__">fetch_assoc</span>()) &#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;ID: &quot;</span> . <span class="variable">$row</span>[<span class="string">&quot;id&quot;</span>]. <span class="string">&quot; - Name: &quot;</span> . <span class="variable">$row</span>[<span class="string">&quot;name&quot;</span>]. <span class="string">&quot; - Age: &quot;</span> . <span class="variable">$row</span>[<span class="string">&quot;age&quot;</span>]. <span class="string">&quot;&lt;br&gt;&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;0 结果&quot;</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 关闭连接</span></span><br><span class="line"><span class="variable">$conn</span>-&gt;<span class="title function_ invoke__">close</span>();</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
+<h3 id="文件操作">文件操作</h3>
+<p>PHP 可以打开、读取、写入、关闭文件。PHP 提供了多种文件操作函数，如
+<code>fopen()</code>、<code>fread()</code>、<code>fwrite()</code>、<code>fclose()</code>
+等。</p>
+<figure class="highlight php"><figcaption><span>file.php</span></figcaption><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="variable">$filename</span> = <span class="string">&quot;example.txt&quot;</span>;</span><br><span class="line"><span class="variable">$content</span> = <span class="string">&quot;Hello, World!&quot;</span>;</span><br><span class="line"><span class="variable">$handle</span> = <span class="title function_ invoke__">fopen</span>(<span class="variable">$filename</span>, <span class="string">&quot;w&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$handle</span> === <span class="literal">false</span>) &#123;</span><br><span class="line">    <span class="keyword">die</span>(<span class="string">&quot;无法打开文件&quot;</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="title function_ invoke__">fwrite</span>(<span class="variable">$handle</span>, <span class="variable">$content</span>) === <span class="literal">false</span>) &#123;</span><br><span class="line">    <span class="keyword">die</span>(<span class="string">&quot;无法写入文件&quot;</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title function_ invoke__">fclose</span>(<span class="variable">$handle</span>);</span><br><span class="line"><span class="keyword">echo</span> <span class="string">&quot;写入成功&quot;</span>;</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
+<h3 id="错误处理">错误处理</h3>
+<p>PHP 提供了多种错误处理函数，如
+<code>die()</code>、<code>trigger_error()</code>、<code>set_error_handler()</code>
+等。我们可以使用 <code>error_reporting</code> 配置指令来设置 PHP
+错误级别。</p>
+<p>知道了这些我们就可以了解一些常见的 WEB 攻击了。</p>
+<h2 id="常见-web-攻击">常见 WEB 攻击</h2>
+<h3 id="xss-攻击">XSS 攻击</h3>
+<p>XSS（Cross-Site Scripting）跨站脚本攻击，是一种常见的 Web
+攻击方式，攻击者通过在 Web
+页面中插入恶意脚本，获取用户的敏感信息。其基于浏览器会解析并执行所有含有关键字的内容的特性。</p>
+<p>例如：</p>
+<figure class="highlight html"><figcaption><span>xss.html</span></figcaption><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">    <span class="title function_">alert</span>(<span class="string">&quot;XSS&quot;</span>);</span></span><br><span class="line"><span class="language-javascript"></span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br><span class="line"></span><br><span class="line"><span class="tag">&lt;<span class="name">img</span> <span class="attr">src</span>=<span class="string">&quot;x&quot;</span> <span class="attr">onerror</span>=<span class="string">&quot;alert(&#x27;XSS&#x27;)&quot;</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight html"><figcaption><span>xss.html</span></figcaption><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;!DOCTYPE <span class="keyword">html</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">html</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">head</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">title</span>&gt;</span>XSS 攻击示例<span class="tag">&lt;/<span class="name">title</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">        <span class="keyword">function</span> <span class="title function_">submitForm</span>(<span class="params">event</span>) &#123;</span></span><br><span class="line"><span class="language-javascript">            event.<span class="title function_">preventDefault</span>(); <span class="comment">// 阻止表单默认提交行为</span></span></span><br><span class="line"><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">            <span class="keyword">var</span> input = <span class="variable language_">document</span>.<span class="title function_">getElementById</span>(<span class="string">&quot;userInput&quot;</span>).<span class="property">value</span>;</span></span><br><span class="line"><span class="language-javascript">            <span class="keyword">var</span> xhr = <span class="keyword">new</span> <span class="title class_">XMLHttpRequest</span>();</span></span><br><span class="line"><span class="language-javascript">            xhr.<span class="title function_">open</span>(<span class="string">&quot;POST&quot;</span>, <span class="string">&quot;xss.php&quot;</span>, <span class="literal">true</span>);</span></span><br><span class="line"><span class="language-javascript">            xhr.<span class="title function_">setRequestHeader</span>(<span class="string">&quot;Content-type&quot;</span>, <span class="string">&quot;application/x-www-form-urlencoded&quot;</span>);</span></span><br><span class="line"><span class="language-javascript">            xhr.<span class="property">onreadystatechange</span> = <span class="keyword">function</span>(<span class="params"></span>) &#123;</span></span><br><span class="line"><span class="language-javascript">                <span class="keyword">if</span> (xhr.<span class="property">readyState</span> == <span class="number">4</span> &amp;&amp; xhr.<span class="property">status</span> == <span class="number">200</span>) &#123;</span></span><br><span class="line"><span class="language-javascript">                    <span class="variable language_">document</span>.<span class="title function_">getElementById</span>(<span class="string">&quot;result&quot;</span>).<span class="property">innerHTML</span> = xhr.<span class="property">responseText</span>;</span></span><br><span class="line"><span class="language-javascript">                &#125;</span></span><br><span class="line"><span class="language-javascript">            &#125;;</span></span><br><span class="line"><span class="language-javascript">            xhr.<span class="title function_">send</span>(<span class="string">&quot;comment=&quot;</span> + <span class="built_in">encodeURIComponent</span>(input));</span></span><br><span class="line"><span class="language-javascript">        &#125;</span></span><br><span class="line"><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">        <span class="keyword">function</span> <span class="title function_">loadComments</span>(<span class="params"></span>) &#123;</span></span><br><span class="line"><span class="language-javascript">            <span class="keyword">var</span> xhr = <span class="keyword">new</span> <span class="title class_">XMLHttpRequest</span>();</span></span><br><span class="line"><span class="language-javascript">            xhr.<span class="title function_">open</span>(<span class="string">&quot;GET&quot;</span>, <span class="string">&quot;comments.txt&quot;</span>, <span class="literal">true</span>);</span></span><br><span class="line"><span class="language-javascript">            xhr.<span class="property">onreadystatechange</span> = <span class="keyword">function</span>(<span class="params"></span>) &#123;</span></span><br><span class="line"><span class="language-javascript">                <span class="keyword">if</span> (xhr.<span class="property">readyState</span> == <span class="number">4</span> &amp;&amp; xhr.<span class="property">status</span> == <span class="number">200</span>) &#123;</span></span><br><span class="line"><span class="language-javascript">                    <span class="variable language_">document</span>.<span class="title function_">getElementById</span>(<span class="string">&quot;result&quot;</span>).<span class="property">innerHTML</span> = xhr.<span class="property">responseText</span>;</span></span><br><span class="line"><span class="language-javascript">                &#125;</span></span><br><span class="line"><span class="language-javascript">            &#125;;</span></span><br><span class="line"><span class="language-javascript">            xhr.<span class="title function_">send</span>();</span></span><br><span class="line"><span class="language-javascript">        &#125;</span></span><br><span class="line"><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">        <span class="variable language_">window</span>.<span class="property">onload</span> = loadComments;</span></span><br><span class="line"><span class="language-javascript">    </span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">head</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">body</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">h1</span>&gt;</span>XSS 攻击示例<span class="tag">&lt;/<span class="name">h1</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">form</span> <span class="attr">onsubmit</span>=<span class="string">&quot;submitForm(event)&quot;</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">label</span> <span class="attr">for</span>=<span class="string">&quot;userInput&quot;</span>&gt;</span>输入内容:<span class="tag">&lt;/<span class="name">label</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;text&quot;</span> <span class="attr">id</span>=<span class="string">&quot;userInput&quot;</span> <span class="attr">name</span>=<span class="string">&quot;userInput&quot;</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;submit&quot;</span> <span class="attr">value</span>=<span class="string">&quot;提交&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">form</span>&gt;</span></span><br><span class="line"></span><br><span class="line">    <span class="tag">&lt;<span class="name">h2</span>&gt;</span>结果:<span class="tag">&lt;/<span class="name">h2</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">div</span> <span class="attr">id</span>=<span class="string">&quot;result&quot;</span>&gt;</span><span class="tag">&lt;/<span class="name">div</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">body</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">html</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight php"><figcaption><span>xss.php</span></figcaption><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$_SERVER</span>[<span class="string">&quot;REQUEST_METHOD&quot;</span>] == <span class="string">&quot;POST&quot;</span>) &#123;</span><br><span class="line">    <span class="variable">$comment</span> = <span class="variable">$_POST</span>[<span class="string">&#x27;comment&#x27;</span>];</span><br><span class="line">    <span class="comment">// $comment = htmlspecialchars($comment); // 防止 XSS 攻击</span></span><br><span class="line">    <span class="variable">$file</span> = <span class="string">&#x27;comments.txt&#x27;</span>;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 追加评论到文件</span></span><br><span class="line">    <span class="title function_ invoke__">file_put_contents</span>(<span class="variable">$file</span>, <span class="variable">$comment</span> . <span class="string">&quot;\n&quot;</span>, FILE_APPEND);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 读取文件内容并返回</span></span><br><span class="line">    <span class="keyword">echo</span> <span class="title function_ invoke__">file_get_contents</span>(<span class="variable">$file</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$_SERVER</span>[<span class="string">&quot;REQUEST_METHOD&quot;</span>] == <span class="string">&quot;GET&quot;</span>) &#123;</span><br><span class="line">    <span class="variable">$file</span> = <span class="string">&#x27;comments.txt&#x27;</span>;</span><br><span class="line">    <span class="keyword">echo</span> <span class="title function_ invoke__">file_get_contents</span>(<span class="variable">$file</span>);</span><br><span class="line">&#125;</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight html"><figcaption><span>xss_safe.html</span></figcaption><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;!DOCTYPE <span class="keyword">html</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">html</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">head</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">title</span>&gt;</span>XSS 攻击示例<span class="tag">&lt;/<span class="name">title</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">        <span class="keyword">function</span> <span class="title function_">submitForm</span>(<span class="params">event</span>) &#123;</span></span><br><span class="line"><span class="language-javascript">            event.<span class="title function_">preventDefault</span>(); <span class="comment">// 阻止表单默认提交行为</span></span></span><br><span class="line"><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">            <span class="keyword">var</span> input = <span class="variable language_">document</span>.<span class="title function_">getElementById</span>(<span class="string">&quot;userInput&quot;</span>).<span class="property">value</span>;</span></span><br><span class="line"><span class="language-javascript">            <span class="keyword">var</span> resultDiv = <span class="variable language_">document</span>.<span class="title function_">getElementById</span>(<span class="string">&quot;result&quot;</span>);</span></span><br><span class="line"><span class="language-javascript">            resultDiv.<span class="property">textContent</span> = input; <span class="comment">// 使用 textContent 防止 XSS 攻击</span></span></span><br><span class="line"><span class="language-javascript">        &#125;</span></span><br><span class="line"><span class="language-javascript">    </span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">head</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">body</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">h1</span>&gt;</span>XSS 攻击示例<span class="tag">&lt;/<span class="name">h1</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">form</span> <span class="attr">onsubmit</span>=<span class="string">&quot;submitForm(event)&quot;</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">label</span> <span class="attr">for</span>=<span class="string">&quot;userInput&quot;</span>&gt;</span>输入内容:<span class="tag">&lt;/<span class="name">label</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;text&quot;</span> <span class="attr">id</span>=<span class="string">&quot;userInput&quot;</span> <span class="attr">name</span>=<span class="string">&quot;userInput&quot;</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;submit&quot;</span> <span class="attr">value</span>=<span class="string">&quot;提交&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">form</span>&gt;</span></span><br><span class="line"></span><br><span class="line">    <span class="tag">&lt;<span class="name">h2</span>&gt;</span>结果:<span class="tag">&lt;/<span class="name">h2</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">div</span> <span class="attr">id</span>=<span class="string">&quot;result&quot;</span>&gt;</span><span class="tag">&lt;/<span class="name">div</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">body</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">html</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight php"><figcaption><span>xss_safe.php</span></figcaption><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$_SERVER</span>[<span class="string">&quot;REQUEST_METHOD&quot;</span>] == <span class="string">&quot;POST&quot;</span>) &#123;</span><br><span class="line">    <span class="variable">$comment</span> = <span class="variable">$_POST</span>[<span class="string">&#x27;comment&#x27;</span>];</span><br><span class="line">    <span class="variable">$comment</span> = <span class="title function_ invoke__">htmlspecialchars</span>(<span class="variable">$comment</span>); <span class="comment">// 防止 XSS 攻击</span></span><br><span class="line">    <span class="variable">$file</span> = <span class="string">&#x27;comments.txt&#x27;</span>;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 追加评论到文件</span></span><br><span class="line">    <span class="title function_ invoke__">file_put_contents</span>(<span class="variable">$file</span>, <span class="variable">$comment</span> . <span class="string">&quot;\n&quot;</span>, FILE_APPEND);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 读取文件内容并返回</span></span><br><span class="line">    <span class="keyword">echo</span> <span class="title function_ invoke__">file_get_contents</span>(<span class="variable">$file</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight php"><figcaption><span>clear.php</span></figcaption><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="variable">$file</span> = <span class="string">&#x27;comments.txt&#x27;</span>;</span><br><span class="line"><span class="title function_ invoke__">file_put_contents</span>(<span class="variable">$file</span>, <span class="string">&#x27;&#x27;</span>);</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
+<h3 id="php-攻击">PHP 攻击</h3>
+<h4 id="php-比较">PHP 比较</h4>
+<p>PHP 中的比较运算符有 <code>==</code> 和 <code>===</code> 两种，其中
+<code>==</code> 用于比较值，<code>===</code> 用于比较值和类型。在 PHP
+中，<code>==</code> 会进行类型转换，<code>===</code>
+不会进行类型转换。</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="variable">$number</span> = <span class="number">0</span>;</span><br><span class="line"><span class="variable">$string</span> = <span class="string">&#x27;0&#x27;</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$number</span> == <span class="variable">$string</span>) &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;相等&quot;</span>;</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;不相等&quot;</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
+<p>因此，若比较哈希值时使用 <code>==</code>
+运算符，可能会导致哈希碰撞攻击。</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="variable">$hash1</span> = <span class="title function_ invoke__">md5</span>(<span class="string">&#x27;240610708&#x27;</span>);</span><br><span class="line"><span class="variable">$hash2</span> = <span class="title function_ invoke__">md5</span>(<span class="string">&#x27;QNKCDZO&#x27;</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$hash1</span> == <span class="variable">$hash2</span>) &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;相等\n&quot;</span>;</span><br><span class="line">    <span class="keyword">echo</span> <span class="variable">$hash1</span> . <span class="string">&quot;\n&quot;</span>;</span><br><span class="line">    <span class="keyword">echo</span> <span class="variable">$hash2</span> . <span class="string">&quot;\n&quot;</span>;</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;不相等&quot;</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
+<div class="note info"><p>不仅是比较，PHP
+中几乎所有的函数都有涉及到类型自动转换的问题，所以不规范的代码能造成的问题很多。</p>
+<ol type="1">
+<li><code>switch</code> 语句会进行松散比较。 <figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="keyword">switch</span> (<span class="string">&quot;0&quot;</span>) &#123;</span><br><span class="line">    <span class="keyword">case</span> <span class="number">0</span>:</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;匹配到 0\n&quot;</span>; <span class="comment">// 这行会被执行</span></span><br><span class="line">        <span class="keyword">break</span>;</span><br><span class="line">    <span class="keyword">case</span> <span class="string">&quot;0&quot;</span>:</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;匹配到 &#x27;0&#x27;\n&quot;</span>;</span><br><span class="line">        <span class="keyword">break</span>;</span><br><span class="line">    <span class="keyword">default</span>:</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;没有匹配到\n&quot;</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure></li>
+<li><code>intval()</code>
+函数会在没有指定基数时进行自动识别，并且会忽略字符串中的非数字字符。
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="keyword">echo</span> <span class="title function_ invoke__">intval</span>(<span class="string">&quot;47&quot;</span>); <span class="comment">// 输出: 47</span></span><br><span class="line"><span class="keyword">echo</span> <span class="title function_ invoke__">intval</span>(<span class="string">&quot;47jiuhao&quot;</span>); <span class="comment">// 输出: 47</span></span><br><span class="line"><span class="keyword">echo</span> <span class="title function_ invoke__">intval</span>(<span class="string">&quot;jiuhao47&quot;</span>); <span class="comment">// 输出: 0</span></span><br><span class="line"><span class="keyword">echo</span> <span class="title function_ invoke__">intval</span>(<span class="string">&quot;47&quot;</span>, <span class="number">8</span>); <span class="comment">// 输出: 39</span></span><br><span class="line"><span class="keyword">echo</span> <span class="title function_ invoke__">intval</span>(<span class="string">&quot;0x47&quot;</span>, <span class="number">16</span>); <span class="comment">// 输出: 71</span></span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure></li>
+<li><code>strpos()</code> 函数会返回字符串的位置，如果没有找到则返回
+<code>false</code>。 <figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="variable">$haystack</span> = <span class="string">&quot;jiuhao47&quot;</span>;</span><br><span class="line"><span class="variable">$needle</span> = <span class="string">&quot;j&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="title function_ invoke__">strpos</span>(<span class="variable">$haystack</span>, <span class="variable">$needle</span>) != <span class="literal">false</span>) &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;Found!&quot;</span>;</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;Not found!&quot;</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure></li>
+</ol>
+</div>
+<h4 id="php-注入">PHP 注入</h4>
+<p>PHP 注入是一种常见的 Web 攻击方式，攻击者通过在 Web 表单中输入恶意
+PHP 代码，获取服务器的敏感信息。PHP
+注入通常发生在用户输入的数据未经过验证和过滤的情况下。</p>
+<h4 id="php-代码执行">PHP 代码执行</h4>
+<p>PHP 中的 <code>eval()</code> 函数用于执行字符串中的 PHP
+代码。如果用户可以控制 <code>eval()</code>
+函数的参数，可能会导致代码执行漏洞。</p>
+<h4 id="php-变量覆盖">PHP 变量覆盖</h4>
+<p>PHP 中的 <code>extract()</code>
+函数用于将数组中的键值对转换为变量。如果用户可以控制数组的键值对，可能会导致变量覆盖漏洞。
+#### PHP 文件包含</p>
+<p>PHP 中的 <code>include</code> 和 <code>require</code>
+函数用于包含文件，可以包含本地文件或远程文件。如果用户可以控制包含的文件名，可能会导致文件包含漏洞。</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="variable">$file</span> = <span class="variable">$_GET</span>[<span class="string">&#x27;file&#x27;</span>];</span><br><span class="line"><span class="keyword">include</span> <span class="variable">$file</span>;</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="variable">$file</span> = <span class="variable">$_GET</span>[<span class="string">&#x27;file&#x27;</span>];</span><br><span class="line"><span class="keyword">require</span> <span class="variable">$file</span>;</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
+<h4 id="php-反序列化">PHP 反序列化</h4>
+<p>PHP 中的 <code>serialize()</code> 和 <code>unserialize()</code>
+函数用于序列化和反序列化对象。如果用户可以控制序列化的数据，可能会导致反序列化漏洞。</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="variable">$data</span> = <span class="variable">$_GET</span>[<span class="string">&#x27;data&#x27;</span>];</span><br><span class="line"><span class="variable">$object</span> = <span class="title function_ invoke__">unserialize</span>(<span class="variable">$data</span>);</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
+<h4 id="php-伪协议">PHP 伪协议</h4>
+<p>PHP
+中的伪协议是一种特殊的协议，用于访问不同的资源。如果用户可以控制伪协议的参数，可能会导致伪协议漏洞。包括
+<code>file://</code>、<code>php://</code>、<code>data://</code>等。</p>
+<p>例如，若服务器上存在这样的代码：</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="variable">$file</span> = <span class="variable">$_GET</span>[<span class="string">&#x27;file&#x27;</span>];</span><br><span class="line"><span class="keyword">include</span> <span class="string">&quot;file://<span class="subst">$file</span>&quot;</span>;</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
+<p>则用户可以通过 <code>file://</code> 伪协议包含任意文件。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://example.com/index.php?file=php://filter/convert.base64-encode/resource=index.php</span><br></pre></td></tr></table></figure>
+<p>防止它的办法是过滤输入：</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="variable">$allowed_files</span> = <span class="keyword">array</span>(<span class="string">&#x27;file1.txt&#x27;</span>, <span class="string">&#x27;file2.html&#x27;</span>, <span class="string">&#x27;file3.jpg&#x27;</span>);</span><br><span class="line"><span class="variable">$file</span> = <span class="variable">$_GET</span>[<span class="string">&#x27;file&#x27;</span>];</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="title function_ invoke__">in_array</span>(<span class="variable">$file</span>, <span class="variable">$allowed_files</span>)) &#123;</span><br><span class="line">    <span class="keyword">include</span> <span class="variable">$file</span>;</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    <span class="keyword">die</span>(<span class="string">&quot;文件不存在&quot;</span>);</span><br><span class="line">&#125;</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
+<h3 id="sql-注入">SQL 注入</h3>
+<p>SQL 注入是一种常见的 Web 攻击方式，攻击者通过在 Web 表单中输入恶意
+SQL 语句，获取数据库中的敏感信息。SQL
+注入通常发生在用户输入的数据未经过验证和过滤的情况下。</p>
+<p>不会这个。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>本文作者： </strong>Crazy_13754
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接：</strong>
+      <a href="https://crazy-13754.github.io/2024/12/09/%E7%BD%91%E5%AE%89%E5%AF%BCWeb%E4%BB%8B%E7%BB%8D/" title="网安导Web介绍">https://crazy-13754.github.io/2024/12/09/网安导Web介绍/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/Web/" rel="tag"># Web</a>
+              <a href="/tags/%E7%BD%91%E5%AE%89%E5%AF%BC/" rel="tag"># 网安导</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2024/04/07/vscode-hsnips-latex%E7%AC%94%E8%AE%B0%E9%80%9F%E8%AE%B0/" rel="prev" title="VS Code + HyperSnips + $\LaTeX$笔记速记">
+                  <i class="fa fa-angle-left"></i> VS Code + HyperSnips + $\LaTeX$笔记速记
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2024/12/14/3/" rel="next" title="Web3">
+                  Web3 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    <div class="comments" id="SOHUCS" sid="6468ff55f901f47a112eea04b46fb2de"></div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2025</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Crazy_13754</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">17k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">1:03</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+  <a href="https://github.com/Crazy-13754" class="github-corner" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我" rel="noopener" target="_blank"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pangu/4.0.7/pangu.min.js" integrity="sha256-j+yj56cdEY2CwkVtGyz18fNybFGpMGJ8JxG3GSyO2+I=" crossorigin="anonymous"></script>
+<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/sidebar.js"></script><script src="/js/next-boot.js"></script><script src="/js/bookmark.js"></script><script src="/js/pjax.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.4.1/search.js" integrity="sha256-1kfA5uHPf65M5cphT2dvymhkuyHPQp5A53EGZOnOLmc=" crossorigin="anonymous"></script>
+<script src="/js/third-party/search/local-search.js"></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.3.0/pdfobject.min.js","integrity":"sha256-JJZNsid68vnh3/zyj0lY9BN5ynxVX/12XgOa1TlaYN0="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js"></script>
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.min.js","integrity":"sha256-G8ouPAnw4zzMbnAenHnVz6h9XpKbNdOkrqTh7AadyHs="}}</script>
+  <script src="/js/third-party/tags/mermaid.js"></script>
+
+
+
+  <script src="/js/third-party/pace.js"></script>
+
+
+  
+  <script data-pjax async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">false</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js"></script>
+
+
+<script class="next-config" data-name="changyan" type="application/json">{"enable":true,"appid":"cyxDJtAEa","appkey":"f596435ed91bf4dedc3d3129b92be902","count":true}</script>
+<script src="/js/third-party/comments/changyan.js"></script>
+
+</body>
+</html>
