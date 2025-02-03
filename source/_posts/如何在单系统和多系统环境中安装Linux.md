@@ -243,6 +243,12 @@ sudo visudo
 
 在文件末尾添加 `<username> ALL=(ALL) NOPASSWD: ALL`，保存退出。如果你不知道自己的用户名，可以使用 `whoami` 查看。
 
+{% note warn%}
+`visudo` 是一个编辑 sudoers 文件的工具，其将会检查你的修改是否正确，如果有错误，将会提示错误信息。请不要直接编辑 `/etc/sudoers` 文件。
+
+sudoers 文件是按顺序解析的，后面的规则可以覆盖前面的规则。`<username> ALL=(ALL) NOPASSWD: ALL` 更为宽松，应放在 `%sudo   ALL=(ALL:ALL) ALL` 之后。
+{% endnote %}
+
 ### 安装配置 KDE
 
 KDE 是一个桌面环境，Ubuntu 默认的桌面环境是 GNOME，KDE 是一个更加美观、更加自定义的桌面环境。
@@ -391,7 +397,7 @@ sudo apt install proxychains4
 Anaconda 是一个用于科学计算的 Python 发行版，包含了许多科学计算、数据处理的库。其自带的 conda 是一个包管理工具，可以用于安装并管理 Python 包。
 安装方法如下：
 
-[清华源下载]{https://mirrors.tuna.tsinghua.edu.cn/anaconda/archive/?C=M&O=D}
+[清华源下载](https://mirrors.tuna.tsinghua.edu.cn/anaconda/archive/?C=M&O=D)一个 Anaconda 的安装包，然后在终端中运行：
 
 ```bash
 bash Anacondaxxxxx.sh
