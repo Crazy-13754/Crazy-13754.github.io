@@ -2,12 +2,13 @@
 title: VS Code + HyperSnips + $\LaTeX$笔记速记
 date: 2024-04-07 11:08:24
 tags:
-- LaTeX
-- HyperSnips
+  - LaTeX
+  - HyperSnips
 categories:
-- LaTeX
+  - LaTeX
 mathjax: true
 ---
+
 你是否想要在上课的时候随着老师讲课写出笔记？你是否钦慕电子笔记工整漂亮的公式？或者你只是想快点写 $\LaTeX$ 公式？本教程将试着教你如何使用 VS Code + HyperSnips + $\LaTeX$ 记数学笔记。
 
 内容包括：
@@ -46,6 +47,7 @@ sudo apt install fontconfig gedit vim -y
 下载后，进入下载目录（文件管理器找到位置，右键终端打开），挂载 `.iso` 文件，并执行 `install-tl`。
 
 ```bash
+sudo mkdir /mnt/texlive
 sudo mount -o loop texlive.iso /mnt/texlive # 请把 texlive.iso 替换为你的镜像文件名
 cd /mnt/texlive
 sudo ./install-tl
@@ -298,6 +300,7 @@ sudo tlmgr update --self --all
 ```
 
 {% note default no-icon 对以上部分代码的解释 %}
+
 - `"latex-workshop.latex.autoBuild.run": "onSave",`: 当保存时自动编译，替代选项是 `onFileChange`（在检测到任何依赖文件发生更改时，即使是由其他应用程序修改的，也会构建项目）。在初期不太熟练，需要及时查看效果时，这样可以快速预览，同时又不像 `onFileChange` 那样频繁编译。
 - `  "latex-workshop.message.error.show": false,` 和 `"latex-workshop.message.warning.show": false,` 用于关闭错误和警告的显示，因为当你在写笔记时，这些信息会干扰你的注意力，并且错误提示对于排查问题并不是很有用。
 - `"latex-workshop.latex.tools"` 定义了一些编译工具，这里定义了 `xelatex`, `pdflatex`, `latexmk`, `bibtex`, `xelatex-minted`, `pdflatex-minted`。每条内容分别定义了工具的名称、命令、参数。
@@ -306,7 +309,7 @@ sudo tlmgr update --self --all
 - `"latex-workshop.latex.autoClean.run": "onFailed",` 定义了在编译失败时自动清理。替代选项是 `onBuilt`（在构建完成后清理）。使用 `onBuilt` 可以让你的文件夹更干净；使用 `onFailed` 可以让你编译快一点（在使用编译链配方并且有 `bibtex` 无关修改时，可以先编译一次，保留文件，随后只使用基础配方快速得到完整文件）。
 - `"latex-workshop.latex.recipe.default": "lastUsed",` 定义了默认的编译方案。替代选项是 `first`。`lastUsed` 可以让你在不同文件中使用不同的编译方案。
 - `"latex-workshop.view.pdf.internal.synctex.keybinding": "double-click"` 定义了在 PDF 中双击时进行反向搜索。替代选项是 `ctrl/cmd + click`（默认）。
-{% endnote %}
+  {% endnote %}
 
 此时，你的 `.tex` 文件应该可以正常编译了。找个文件夹，新建一个 `.tex` 文件，输入以下内容：
 
@@ -350,7 +353,7 @@ LaTeX workshop 默认的使用 `Ctrl + Alt + J` 进行 `.tex` 文件到 `.pdf` �
 
 `Ctrl + Shift + P` 打开命令面板，输入 `HyperSnips: Open Snippets Directory`，打开 `snippets` 文件夹。在其中新建 `latex.hsnips` 文件，并输入以下内容：
 
-```plaintext
+```js
 global
 // JavaScript code
 function gen_matrix(nrow, ncol) {
@@ -364,15 +367,6 @@ function gen_matrix(nrow, ncol) {
 		}
 		results += "$" + (order).toString() + " \\\\" + "\\\n";
 		order ++;
-	}
-	return results;
-}
-
-function print_entry(n) {
-	// for(var i = 1; i <= m[1]; i++){"% Edit Entry " + Math.random().toString(36).slice(-10) + "\n"}
-	let results = "";
-	for (var i = 1; i <= n; i++) {
-		results += "% Edit Entry " + Math.random().toString(36).slice(-10) + "\n";
 	}
 	return results;
 }
@@ -445,7 +439,6 @@ function gen_tabular(nrow, ncol) {
 
 endglobal
 
-
 # == Fraction Match ==
 
 snippet // "Fraction" iAm
@@ -478,8 +471,6 @@ snippet `^.*\)/` "Fraction with ()" A
     rv = results;
 ``
 endsnippet
-
-
 
 # == Hat Operation ==
 
@@ -530,7 +521,6 @@ snippet dig "digree" iAm
 ^{\circ}
 endsnippet
 
-# priority 10000
 snippet pow "power" iAm
 ^{$1}$0
 endsnippet
@@ -553,28 +543,14 @@ snippet `([A-Za-z])_{(\d)}(\d)` "auto subscript" iAm
 `` rv = m[1] + "_{" + m[2] + m[3] + "}$0" ``
 endsnippet
 
-# priority 100
-# snippet `([A-Za-z])S(\d)` "auto subscript" iAm
-# `` rv = m[1] + "_{" + m[2] + "$1}$2"``
-# endsnippet
-
 snippet `\b(?<!\\)([A-Za-z}])([a-z])\2` "auto subscript 2" iAm
 `` rv = m[1] + "_{" + m[2].substring(0, 1) + "}$0"``
 endsnippet
-
-# snippet `\b(?<!\\)([A-Za-z}])S([a-z])\2` "auto subscript 2" iAm
-# `` rv = m[1] + "_{" + m[2].substring(0, 1) + "$1}$2"``
-# endsnippet
 
 # Custom: Add more greek letters
 snippet `(\\mu|\\alpha|\\sigma|\\rho|\\beta|\\gamma|\\delta|\\zeta|\\eta|\\varepsilon|\\epsilon|\\theta|\\iota|\\kappa|\\vartheta|\\lambda|\\nu|\\pi|\\rho|\\tau|\\upsilon|\\phi|\\chi|\\psi|\\omega|\\Gamma|\\Delta|\\Theta|\\Lambda|\\Xi|\\Pi|\\Sigma|\\Upsilon|\\Phi|\\Psi|\\Omega|\\varGamma)([a-z])\2` "auto subscript for greek letter" iAm
 `` rv = m[1] + "_{" + m[2].substring(0, 1) + "}" ``
 endsnippet
-
-snippet `(\\mu|\\alpha|\\sigma|\\rho|\\beta|\\gamma|\\delta|\\zeta|\\eta|\\varepsilon|\\epsilon|\\theta|\\iota|\\kappa|\\vartheta|\\lambda|\\nu|\\pi|\\rho|\\tau|\\upsilon|\\phi|\\chi|\\psi|\\omega|\\Gamma|\\Delta|\\Theta|\\Lambda|\\Xi|\\Pi|\\Sigma|\\Upsilon|\\Phi|\\Psi|\\Omega)S([a-z])\2` "auto subscript for greek letter" iAm
-`` rv = m[1] + "_{${1:" + m[2].substring(0, 1) + "}}$2"``
-endsnippet
-
 
 # == Font Operation ==
 
@@ -660,11 +636,6 @@ snippet `(?<!\\)\b([a-zA-Z]+)opn` "operatorname" iAm
 \operatorname{``rv = m[1]``}
 endsnippet
 
-snippet `(?<!\\)\b([a-zA-Z]+)si` "\si" iAm
-\mathop{}\!\si{``rv = m[1]``$1}$0
-endsnippet
-# 物理单位环境，写最开始几个字母 + si + 再写后面的。物理单位环境，可在 math 环境外使用。（这没写）
-
 # == Auto Symbol ==
 
 snippet oo "\infty" iAmm
@@ -698,7 +669,7 @@ snippet `(\d\d+),,` "0, 1, 2" iiAm
 endsnippet
 # 输入12,
 
-snippet <> "hokje" iA
+snippet <> "Diamond" iA
 \diamond
 endsnippet
 
@@ -775,7 +746,7 @@ snippet `(?<!\\)(min|max|argmin|argmax|sup|inf)` "min|max|argmin|argmax|sup|inf"
 endsnippet
 
 snippet `(?<!\\)(sin|cos|tan|arccot|cot|csc|ln|exp|det|perp|arcsin|arccos|arctan|arccot|arccsc|arcsec|ell|nabla|notin|not)` "function" iAm
-\\``rv = m[1]``
+\\``rv = m[1] + " "``$0
 endsnippet
 
 priority 1000
@@ -792,11 +763,11 @@ snippet u\psilon "tocorret" iAm
 endsnippet
 
 snippet `\\not ?in` "notin" iAm
-\notin
+``rv = "\\notin "``$0
 endsnippet
 
 snippet `\\not ?EE` "notexists" iAm
-\nexists
+``rv = "\\nexists "``$0
 endsnippet
 
 priority 200
@@ -847,10 +818,6 @@ endsnippet
 priority 200
 snippet `(?<=\b|\d+)(?<!\\)(bot|top|dagger)` "logic symbols" iAm
 \\``rv = m[1]``
-endsnippet
-
-snippet `\\setminus ?>` "rightrightarrow" iAm
-\rightrightarrows
 endsnippet
 
 snippet li "limits" im
@@ -993,7 +960,7 @@ snippet set "\{ \}" Aim
 endsnippet
 
 priority 200
-snippet norm iAm
+snippet norm "Norm" iAm
 \left\| ${1} \right\|$2
 endsnippet
 
@@ -1118,7 +1085,6 @@ snippet deft "define triangleq" iAm
 \triangleq
 endsnippet
 
-
 # == Matrix ==
 
 # ==== Dynamic Matrix ====
@@ -1151,138 +1117,8 @@ endsnippet
 
 # == General ==
 
-snippet \box "Box"
-``rv = '┌' + '─'.repeat(t[0].length + 2) + '┐'``
-│ $1 │
-``rv = '└' + '─'.repeat(t[0].length + 2) + '┘'``
-endsnippet
-
-snippet ques "question id" i
-\par\noindent\textbf{$1}\par $0
-endsnippet
-
 snippet label "label" i
 \label{${1:randlabel:}``rv = Math.random().toString(36).slice(-10)``}$0
-endsnippet
-
-snippet Entry "Edit Entry" i
-``rv = print_entry(9);``
-endsnippet
-
-# snippet fmdef "方明定义" i
-# \definecolor{shadecolor}{rgb}{0.91015625,0.91015625,0.94921875}
-# \begin{shaded}
-# 	\noindent\textbf{${1:定义}} \refstepcounter{SonCounter}\theSonCounter \label{fmd:``rv = Math.random().toString(36).slice(-10)``} \textbf{$2} \phantomsection\addcontentsline{toc}{subsubsection}{${1:定义} \theSonCounter $2}\par
-# 	$3
-# \end{shaded}$0
-# endsnippet
-
-# snippet fmdef "方明定义" i
-# \definecolor{shadecolor}{rgb}{0.91015625,0.91015625,0.94921875}
-# \begin{shaded}
-# 	\noindent\textbf{定义} \refstepcounter{SonCounter}\theSonCounter \label{fmd:``rv = Math.random().toString(36).slice(-10)``} \textbf{} \phantomsection\addcontentsline{toc}{subsubsection}{定义 \theSonCounter }\par
-#
-# \end{shaded}
-# endsnippet
-
-snippet fmdef "方明定义" i
-\begin{customTheorem}{定义}{thm:``rv = Math.random().toString(36).slice(-10)``}{}
-
-\end{customTheorem}
-endsnippet
-
-# snippet fmexample "方明例子" i
-# \definecolor{shadecolor}{rgb}{0.923529411764,0.958823529413,0.958823529413}
-# \begin{shaded}
-# 	\textbf{例：}
-# 	$1
-# \end{shaded}
-# \definecolor{shadecolor}{rgb}{0.937254901961,0.860784313725,0.860784313725}
-# \begin{shaded}
-# 	\textbf{解：}
-# 	$2
-# \end{shaded}$3
-# endsnippet
-
-snippet fmexample "方明例子" i
-\begin{example}
-	\textbf{例：}
-
-\end{example}
-endsnippet
-
-snippet fmsolve "方明例解" i
-\begin{solution}
-	\textbf{解：}
-
-\end{solution}
-endsnippet
-
-snippet fmexandsolve "方明定理" i
-\newenvironment{example}{\definecolor{shadecolor}{rgb}{0.923529411764,0.958823529413,0.958823529413}
-\begin{shaded}}
-{\end{shaded}}
-
-\newenvironment{solution}{\definecolor{shadecolor}{rgb}{0.937254901961,0.860784313725,0.860784313725}
-\begin{shaded}}
-{\end{shaded}}
-
-endsnippet
-
-snippet fmPractice "方明作业" i
-\subsection*{练习 \refstepcounter{PracticeCounter}\thePracticeCounter\label{fmh:``rv = Math.random().toString(36).slice(-10)``}}
-endsnippet
-
-# snippet fmdefCounter "方明父子记数器" i
-# \newcounter{FatherCounter}
-# \newcounter{SonCounter}[FatherCounter]
-# \setcounter{FatherCounter}{$1}
-# \renewcommand{\theSonCounter}{\theFatherCounter.\arabic{SonCounter}}$0
-# endsnippet
-
-snippet fmdefCounter "方明定义记数器" i
-\newcounter{FatherCounter}
-\newcounter{SonCounter}[FatherCounter]
-\setcounter{FatherCounter}{$1}
-\renewcommand{\theSonCounter}{\theFatherCounter.\arabic{SonCounter}}
-
-\newenvironment{customTheorem}[3]{
-    \definecolor{shadecolor}{rgb}{0.91015625,0.91015625,0.94921875}
-    \begin{shaded}
-    \noindent\textbf{#1} \refstepcounter{SonCounter}\theSonCounter \label{#2} \textbf{#3} \phantomsection
-    % 检测是否是英文开头，如果是则在前面加空格
-    \ifcat#3a\addcontentsline{toc}{subsubsection}{#1 \theSonCounter\ #3}\else\addcontentsline{toc}{subsubsection}{#1 \theSonCounter #3}\fi
-}{
-    \end{shaded}
-}
-endsnippet
-
-snippet fmPracticeCounter "方明作业记数器" i
-\newcounter{PracticeCounter}
-\setcounter{PracticeCounter}{$1}
-$0
-endsnippet
-
-snippet wqpPracticeCounter "王鲲鹏作业记数器" i
-\newcounter{FatherCounter}
-\newcounter{SonCounter}[FatherCounter]
-\setcounter{FatherCounter}{$1}
-\renewcommand{\theSonCounter}{\theFatherCounter.(\arabic{SonCounter})}
-
-$0
-endsnippet
-
-snippet wqpPracticeBig "王鲲鹏作业无问" i
-\par\noindent\textbf{\refstepcounter{FatherCounter}\theFatherCounter.\label{hm1:``rv = Math.random().toString(36).slice(-10)``}}\par$0
-endsnippet
-
-snippet wqpPracticeSmall "王鲲鹏作业第一问" i
-\par\noindent\textbf{\stepcounter{FatherCounter}\refstepcounter{SonCounter}\theSonCounter\label{hm2:``rv = Math.random().toString(36).slice(-10)``}}\par$0
-endsnippet
-
-snippet wqpPracticeSmall "王鲲鹏作业小问" i
-\par\noindent\textbf{\refstepcounter{SonCounter}\theSonCounter\label{hm3:``rv = Math.random().toString(36).slice(-10)``}}\par
-$0
 endsnippet
 
 priority 300
@@ -1295,7 +1131,6 @@ snippet figure "figure" i
 \end{figure}
 $0
 endsnippet
-
 
 priority 300
 snippet tabular "tabular"
@@ -1433,30 +1268,159 @@ endsnippet
 ```
 
 其中：
+
 - 触发字符：触发代码片段的字符，可以是一个字符串，也可以是一个正则表达式。
 - 代码片段描述：代码片段的描述，用于在代码片段提示框中显示。
 - 触发条件：触发代码片段的条件，可以是 `i`（在词语内部也会触发）、`A`（自动展开）、`m`（数学模式）。
 - 代码片段内容：代码片段的具体内容，支持使用光标位置、传入参数、使用函数等。
 
-这里提供了一些常用的代码片段的速查表，可以根据自己的需求进行修改。
+光标位置是由 vscode-snippet 的语法来实现的，可以通过 `${1}`、`${2}` 等来表示光标位置，`${0}` 表示最终的光标位置。
+
+传入的参数是片段中类似 ` ``rv = m[1]`` ` 这样的代码，其中 `m[1]` 表示第一个传入的参数，`rv` 表示返回的结果。
+
+这里提供了一些常用的代码片段的速查表，可以根据自己的需求进行修改。代码现已经过编辑尽可能不冲突，并符合 LaTeX 的语法习惯。
 
 ### 代码片段速查表
 
-<center>
+| 触发方式                    | 代码片段描述                    | 说明                                                                                                                                  |
+| --------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| lm                          | Inline Math                     | 生成行内数学公式，即 `$...$`。                                                                                                        |
+| eqt                         | Equation                        | 生成 `equation` 环境，即 `\begin{equation} ... \end{equation}`。                                                                      |
+| eqs                         | Equation*                       | 生成 `equation*` 环境，即 `\begin{equation*} ... \end{equation*}`。其为不编号的行间公式。                                             |
+| 选中文本后按 `//`           | Fraction                        | 将选择的文本放在分子上，`\frac{分子}{分母}` 在数学环境中生成分式                                                                      |
+| 输入一个变量名后按 `/`      | Fraction no ()                  | 变量符合“数字 字母 （下滑线）数字”的格式，如 11x\_{31}                                                                                |
+| `（内容）/`                 | Fraction with ()                | 将括号内的文本放在分子上，分母为括号，即生成 `\frac{括号内的内容}{}`                                                                  |
+| 文字+hbar                   | Bar                             | 效果如 $\overline{a}$（Overline 的 上划线更长，适合长文本）                                                                           |
+| 文字+htd                    | Tilde                           | 效果如 $\tilde{a}$                                                                                                                    |
+| 文字+bar                    | Bar                             | 效果如 $\bar{a}$ （Bar 的 上划线更短，适合单字母）                                                                                    |
+| 文字+hat                    | Hat                             | 效果如 $\hat{a}$                                                                                                                      |
+| 文字+hvec                   | Vector postfix                  | 效果如 $\vec{a}$ （Vector 的箭头更短）                                                                                                |
+| 文字+rta                    | Vector postfix                  | 效果如 $\overrightarrow{a}$                                                                                                           |
+| dot                         | Dot                             | 效果如 $\dot{a}$                                                                                                                      |
+| hdd                         | Ddot                            | 效果如 $\ddot{a}$                                                                                                                     |
+| hsq                         | Sqrt                            | 效果如 $\sqrt{a}$ （其中，`\sqrt[n]{a}` 为 n 次根号）                                                                                 |
+| dig                         | Degree                          | 效果如 $a^{\circ}$                                                                                                                    |
+| pow                         | Power                           | 效果如 $a^{b}$                                                                                                                        |
+| sb                          | Subscript                       | 效果如 $a_{b}$                                                                                                                        |
+| }xx（xx 为相同数字）        | Auto subscript                  | 将相同数字的内容自动转换为下标，如 `}11` 变为 `_{1}`                                                                                  |
+| `a2`                        | Auto subscript                  | 将字母后跟的数字自动转换为下标，如 `a1` 变为 `a_{1}`                                                                                  |
+| `a_{2}3`                    | Auto subscript                  | 将字母后跟的两个数字自动转换为下标，如 `a_{1}2` 变为 `a_{12}`                                                                         |
+| taa                         | Auto subscript 2                | 将字母后跟的相同小写字母自动转换为下标，如 `aaa` 变为 `a_a`                                                                           |
+| 希腊字母+aa（两个相同字母） | Auto subscript for greek letter | 将希腊字母后跟的小写字母自动转换为下标，如 `\alphaaa` 变为 `\alpha_{a}`                                                               |
+| txt                         | Text                            | 效果如 $\text{a}$，用于普通文本                                                                                                       |
+| tit                         | Text it                         | 效果如 $\textit{a}$，用于斜体文本                                                                                                     |
+| mbb                         | Mathbb                          | 效果如 $\mathbb{A}$，用于黑板粗体字母                                                                                                 |
+| RR、NN、ZZ、QQ、CC          | R、N、Z、Q、C                   | 数集符号 $\mathbb{R N Z Q C}$，即黑板粗体字母的快速写法                                                                               |
+| 文字 + bf 或 BF             | Mathbf                          | 效果如 $\mathbf{a}$，用于正体加粗                                                                                                     |
+| 文字 + bm 或 BM             | Mathbm                          | 形成 `\bm{a}` （ markdown 不含此效果）                                                                                                |
+| 文字 + bs                   | Boldsymbol                      | 效果如 $\boldsymbol{a}$，用于粗体符号                                                                                                 |
+| 文字 + sf                   | Mathsf                          | 效果如 $\mathsf{a}$，用于无衬线体                                                                                                     |
+| 文字 + frak                 | Mathfrak                        | 效果如 $\mathfrak{a}$，用于斯拉夫字体                                                                                                 |
+| 文字 + cal                  | Mathcal                         | 效果如 $\mathcal{A}$，用于花体字母。由于花体只支持大写字母，因而自动转大写                                                            |
+| 文字 + rm                   | Mathrm                          | 效果如 $\mathrm{a}$，用于正体字母                                                                                                     |
+| 文字 + opn                  | Operatorname                    | 效果如 $\operatorname{a}$，用于定义算子（例，如默认无 $\operatorname{rank}$ 算子，可使其以算子字体渲染）                              |
+| oo                          | infinity                        | 生成 $\infty$                                                                                                                         |
+| ...                         | cdots                           | 生成 $\cdots$，对应代码为 `\codts`。                                                                                                  |
+| cdots;                      | vdots                           | 生成 $\vdots$，对应代码为 `\vdots`。即，先按 `...`，再按 `;` 就等效输入 `vdots`                                                       |
+| vdots;                      | ddots                           | 生成 $\ddots$，对应代码为 `\ddots`。同上理。                                                                                          |
+| 12;;                        | 0, 1, 2, ..., n                 | 按n和n+1连续增加数字，生成 `a_1 b_1, a_2 b_2, \ldots, a_n b_n`，其中 `a` `b` `n` 可以分别修改。                                       |
+| 12..                        | 0, 1, 2, ..., n                 | 同上理，生成 `a_1, a_2, \ldots, a_n`                                                                                                  |
+| 12,,                        | 0, 1, 2                         | 类似地，生成 `a_1, a_2`                                                                                                               |
+| <>                          | Diamond                         | 生成 $\diamond$                                                                                                                       |
+| `+...` 或 `-...`            | Smart cdots                     | 生成 `\cdots`，用于表示省略号。若前面有空格，则保留空格。                                                                             |
+| `,...`                      | Smart ldots                     | 生成 `\ldots`，用于表示省略号。若前面有空格，则保留空格。                                                                             |
+| **                          | Dot multiply                    | 生成 $\cdot$，用于表示点乘。                                                                                                          |
+| +-                          | pm                              | 生成 $\pm$，用于表示正负号。                                                                                                          |
+| -+                          | mp                              | 生成 $\mp$，用于表示负正号。                                                                                                          |
+| xx                          | Cross                           | 生成 $\times$，用于表示乘号。                                                                                                         |
+| eps                         | Epsilon                         | 生成 $\epsilon$，用于表示希腊字母 epsilon。                                                                                           |
+| veps                        | Varepsilon                      | 生成 $\varepsilon$，用于表示希腊字母 varepsilon。                                                                                     |
+| ell                         | Ell                             | 生成 $\ell$，用于表示希腊字母 ell。                                                                                                   |
+| log                         | Log                             | 生成 $\log$，用于表示对数函数。                                                                                                       |
+| bin                         | Binom                           | 生成 $\binom{a}{b}$，用于表示二项式系数。                                                                                             |
+| oth                         | Otherwise                       | 生成 $\text{otherwise}$，用于表示其他情况。                                                                                           |
+| star                        | Star                            | 生成 $^{*}$，用于表示上标星号。                                                                                                       |
+| U\psilon                    | tocorret                        | 生成 $\Upsilon$，用于表示希腊字母 Upsilon。此条是为了纠正由于打一半 `psi` 展开为 `\psi` 导致的错误。                                  |
+| u\psilon                    | tocorret                        | 生成 $\upsilon$，用于表示希腊字母 upsilon。同上。                                                                                     |
+| \not(空格)in                | notin                           | 生成 $\notin$，用于表示不属于。由上片段输入 `not` 会自动变为 `\not `带空格的版本，因而加此条。                                        |
+| \not(空格)EE                | notexists                       | 生成 $\nexists$，用于表示不存在。由上片段输入 `not` 会自动变为 `\not `带空格的版本，因而加此条。                                      |
+| inn                         | in                              | 生成 $\in$，用于表示属于。                                                                                                            |
+| \ln(空格)ot                 | lnot                            | 生成 $\lnot$，用于表示逻辑非。                                                                                                        |
+| varGamma                    | varGamma                        | 生成 $\varGamma$，用于表示希腊字母 varGamma。                                                                                         |
+| `\pii`                      | p_i                             | 生成 $p_i$，用于表示下标 i 的 p。为 `\pi` 的纠正。                                                                                    |
+| sse                         | Subseteq                        | 生成 $\subseteq$，用于表示子集等于。                                                                                                  |
+| sqs                         | Sqs                             | 生成 $\sqsubseteq$，用于表示平方子集等于。                                                                                            |
+| tto                         | To                              | 生成 $\to$，用于表示箭头符号。                                                                                                        |
+| -<                          | Leftrightarrow                  | 生成 $\leftrightarrow$，用于表示双向箭头符号。                                                                                        |
+| <-                          | Leftarrow                       | 生成 $\leftarrow$，用于表示左箭头符号。                                                                                               |
+| li                          | Limits                          | `\sin\limits_{a}^{b}` 生成如 $\sin\limits_{a}^{b}$，用于表示上下限。                                                                  |
+| ->                          | To                              | 生成 $\to$，用于表示箭头符号。                                                                                                        |
+| !>                          | Mapsto                          | 生成 $\mapsto$，用于表示映射到符号。                                                                                                  |
+| =>                          | Implies                         | 生成 $\implies$，用于表示蕴含符号。                                                                                                   |
+| =<                          | Implied by                      | 生成 $\impliedby$，用于表示被蕴含符号。                                                                                               |
+| iff                         | If and only if                  | 生成 $\iff$，用于表示当且仅当符号。                                                                                                   |
+| EE                          | Exist                           | 生成 $\exists$，用于表示存在符号。                                                                                                    |
+| AA                          | Forall                          | 生成 $\forall$，用于表示全称量词符号。                                                                                                |
+| bec                         | Because                         | 生成 $\because$，用于表示因为符号。                                                                                                   |
+| thr                         | Therefore                       | 生成 $\therefore$，用于表示所以符号。                                                                                                 |
+| >=                          | Greater than                    | 生成 $\geqslant$，用于表示大于等于符号。                                                                                              |
+| dis                         | Displaystyle                    | 生成 `\displaystyle`，此命令加在行内的数学公式前，可以使其显示为行间公式（更高的版本）。                                              |
+| <=                          | Less than                       | 生成 $\leqslant$，用于表示小于等于符号。                                                                                              |
+| !=                          | No equals                       | 生成 $\neq$，用于表示不等于符号。                                                                                                     |
+| ==                          | Constant equals                 | 生成 $\equiv$，用于表示恒等符号。                                                                                                     |
+| sim                         | Sim                             | 生成 $\sim$，用于表示相似符号。                                                                                                       |
+| \sim eq                     | Simeq                           | 生成 $\simeq$，用于表示约等于符号。                                                                                                   |
+| ~~                          | Approx equals                   | 生成 $\approx$，用于表示近似等于符号。                                                                                                |
+| ~=                          | Congruent equals                | 生成 $\cong$，用于表示全等符号。                                                                                                      |
+| >>                          | Much greater than               | 生成 $\gg$，用于表示远大于符号。                                                                                                      |
+| <<                          | Much less than                  | 生成 $\ll$，用于表示远小于符号。                                                                                                      |
+| and                         | &                               | 生成 `&`，用于表示对齐符号。                                                                                                          |
+| case                        | Cases                           | 生成 `cases` 环境，即 `\begin{cases} ... \end{cases}`。                                                                               |
+| ali                         | Aligned                         | 生成 `aligned` 环境，即 `\begin{aligned} ... \end{aligned}`。                                                                         |
+| ceil                        | Ceil                            | 生成 `\left\lceil ... \right\rceil`，用于表示向上取整。                                                                               |
+| floor                       | Floor                           | 生成 `\left\lfloor ... \right\rfloor`，用于表示向下取整。                                                                             |
+| set                         | Set                             | 生成 `\{ ... \mid ... \}`，用于表示集合。                                                                                             |
+| norm                        | Norm                            | 生成 `\left\| ... \right\|`，用于表示范数。                                                                                           |
+| abs                         | Absolute value                  | 生成 `\left\lvert ... \right\rvert`，用于表示绝对值。                                                                                 |
+| Vert                        | Verts                           | 生成 `\left\Vert ... \right\Vert`，用于表示双竖线符号。                                                                               |
+| beg                         | Begin                           | 生成 `\begin{`，搭配 VS code 的自动补全功能，可以快速生成环境。                                                                       |
+| taylor                      | Taylor                          | 生成 $\sum_{k=0}^{\infty} c_k (x-a)^k$，用于表示泰勒级数。                                                                            |
+| lim                         | Limit                           | 生成 $\lim_{n \to \infty}$，用于表示极限。                                                                                            |
+| sum                         | Sum                             | 生成 $\sum_{min}^{max}$，用于表示求和。                                                                                               |
+| SUM                         | Common sum                      | 生成 $\sum$，用于表示求和符号。                                                                                                       |
+| prod                        | Product                         | 生成 $\prod_{n=1}^{\infty}$，用于表示连乘。                                                                                           |
+| part                        | Partial derivative              | 生成 $\frac{\partial V}{\partial x}$，用于表示偏导数。                                                                                |
+| ndiff                       | d/dx                            | 根据 n 生成 $\frac{\mathrm{d}y}{\mathrm{d}x}$，用于表示导数。`n` 表示 `n` 次导。                                                      |
+| dd                          | dd                              | 生成 $\mathop{}\!\mathrm{d}$，用于表示微分符号。使用 `\mathop{}\!\mathrm{d}` 代替 `\mathrm{d}` 的好处是可以正确的显示微分号前的空格。 |
+| buu                         | Bigcup                          | 生成 $\bigcup_{i \in I}$，用于表示大并集符号。                                                                                        |
+| bnn                         | Bigcap                          | 生成 $\bigcap_{i \in I}$，用于表示大交集符号。                                                                                        |
+| dint                        | Integral                        | 生成 $\int_{-\infty}^{\infty} \, \mathrm{d}x$，用于表示积分符号。                                                                     |
+| label                       | label                           | 生成形如 `\label{randlabel:kgy0ntirtd}` 的标签，用于交叉引用。标签中有 10 位随机字符。                                                |
 
-| 触发方式               | 代码片段描述     | 说明                                                                 |
-| ---------------------- | ---------------- | -------------------------------------------------------------------- |
-| 选中文本后按 `//`      | Fraction         | 将选择的文本放在分子上，`\frac{分子}{分母}` 在数学环境中生成分式     |
-| 输入一个变量名后按 `/` | Fraction no ()   | 变量符合“数字 字母 （下滑线）数字”的格式，如 11x_{31}                |
-| `（内容）/`            | Fraction with () | 将括号内的文本放在分子上，分母为括号，即生成 `\frac{括号内的内容}{}` |
+### 代码片段补充说明
 
+- 可以搜索中间的名称直接找到对应的代码片段，例如搜索 `Fraction` 就可以找到分式的代码片段。除了 `lm`、`eqt`、`eqs` 三个片段，其余片段都按照在原文件中的顺序排列。
 
+- 自 710 行后部分不常用的片段，没有在表格中列出，可以自行查看。
 
-</center>
+- 支持自动为算符和希腊字母等添加反斜杠，由 `integrate`、`min|max|argmin|argmax|sup|inf`、`function`、`greek`、`logic operator`、`logic symbols`、`math function` 片段定义。
 
-{% note primary %}
-- `biblatex` 的配置。
-- Tab 键使用冲突问题。
-- 英文输入冲突问题。
-- 输入法问题。
-{% endnote %}
+- 其中，`min|max|argmin|argmax|sup|inf` 一条片段在符号后自动上空格，这是考虑到这些符号通常后面会有空格，并且如果不加空格易触发其他片段。
+
+- 部分片段是为了纠正错误出现的，例如 `U\psilon`、`u\psilon` 是由于打一半 `psi` 展开为 `\psi` 导致的错误。
+
+- $\LaTeX$ 的数学符号和环境非常多，这里只列出了一部分常用的片段，如果有其他需要，可以自行添加。
+
+- 在 $\LaTeX$ 中，`\left` 和 `\right` 用于生成自适应大小的括号，可以用于生成各种括号，如圆括号、方括号、大括号等。不过，其大小大于公式高度（括号稍低于公式符号会美观些），并且不能换行，因此提供了 big、Big、bigg、Bigg 四种大小的括号（大小依次增大，固定高度），其用法为：
+  - `)big`，生成 `\bigl( \bigr)`。其余 `}`、`]`、`|` 同理。如 $\displaystyle\bigl( \frac{a}{b}\bigr)$。
+  - `)Big`，生成 `\Bigl( \Bigr)`。如 $\displaystyle\Bigl( \sum_{min}^{max}\Bigr)$。
+  - `)bbig`，生成 `\biggl( \biggr)`。
+  - `)BBig`，生成 `\Biggl( \Biggr)`。
+
+## 问题
+
+- VS code 默认的补全提示是允许使用 Tab 或者 Enter 键进行选择的，但是在打大量公式时，Enter 键有时会导致换行，有时导致补全（取决于补全提示框是否加载出来），因此建议使用 Tab 键进行选择。关闭 Enter 键的选择功能可以在设置中搜索 `editor.acceptSuggestionOnEnter`，将其设置为 `off`。但是 Tab 键本身也和代码片段的光标位置有冲突，还没有解决方案。
+
+- 由于不少片段需要在数学环境外触发，同时又出现在英文单词内（如 `lm`、`eqt`、`eqs` 等），因此在输入这些单词时可能会触发代码片段。这里没有解决方案，只能尽量不在 `.tex` 文件中输入英文。
+
+- 输入法切换还有点麻烦的。有插件[vscode-smart-ime](https://github.com/OrangeX4/vscode-smart-ime)可以解决这个问题，但由于 ibus 无法改切换输入法键，只能在 fcitx 下使用。

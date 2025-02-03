@@ -243,7 +243,7 @@ sudo visudo
 
 在文件末尾添加 `<username> ALL=(ALL) NOPASSWD: ALL`，保存退出。如果你不知道自己的用户名，可以使用 `whoami` 查看。
 
-{% note warn%}
+{% note warning %}
 `visudo` 是一个编辑 sudoers 文件的工具，其将会检查你的修改是否正确，如果有错误，将会提示错误信息。请不要直接编辑 `/etc/sudoers` 文件。
 
 sudoers 文件是按顺序解析的，后面的规则可以覆盖前面的规则。`<username> ALL=(ALL) NOPASSWD: ALL` 更为宽松，应放在 `%sudo   ALL=(ALL:ALL) ALL` 之后。
@@ -392,6 +392,27 @@ sudo apt install proxychains4
 <!-- endtab -->
 {% endtabs %}
 
+### pyenv
+
+由官网：
+
+```bash
+curl -fsSL https://pyenv.run | bash
+```
+
+如失败，可以使用以下命令：
+
+```bash
+git clone https://github.com/pyenv/pyenv.git ~/.pyenv
+cd ~/.pyenv && src/configure && make -C src
+
+echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.zshrc
+echo '[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.zshrc
+echo 'eval "$(pyenv init - zsh)"' >> ~/.zshrc
+
+exec "$SHELL"
+```
+
 ### Anaconda
 
 Anaconda 是一个用于科学计算的 Python 发行版，包含了许多科学计算、数据处理的库。其自带的 conda 是一个包管理工具，可以用于安装并管理 Python 包。
@@ -404,6 +425,33 @@ bash Anacondaxxxxx.sh
 ```
 
 安装过程中会提示是否将 Anaconda 添加到 PATH 中，选择 yes 即可。
+
+### texlive
+
+见本站教程 {% post_link 'vscode-hsnips-latex笔记速记' %}
+
+### nodejs 和 npm
+
+```bash
+sudo apt update
+sudo apt install nodejs npm
+```
+
+### git
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "Your Email"
+```
+
+为 GitHub 设置 SSH 密钥：
+
+```bash
+ssh-keygen # 一路回车
+cat ~/.ssh/id_rsa.pub
+```
+
+将输出的内容添加到 GitHub 的 SSH 密钥中（GitHub 设置——SSH and GPG keys——New SSH key）。
 
 ## 卸载
 
