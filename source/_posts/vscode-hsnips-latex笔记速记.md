@@ -13,10 +13,9 @@ mathjax: true
 
 内容包括：
 
-- TeX Live 在 Windows 或 Linux 下的安装
-- VS Code 的配置
-- HyperSnips 的配置，并详细解释为什么要这样配置
-- 用 regex-railroad-diagram 等工具写自己的 HyperSnips 片段
+- TeX Live 在 Windows 或 Linux 下的安装。
+- VS Code 的配置。
+- HyperSnips 的配置，并详细解释为什么要这样配置。
 
 我们的目标是在 VS Code 中达到与 [Gilles Castel](https://castel.dev/post/lecture-notes-1/) 相当的速度(与手写一样快)。
 

@@ -453,6 +453,14 @@ cat ~/.ssh/id_rsa.pub
 
 将输出的内容添加到 GitHub 的 SSH 密钥中（GitHub 设置——SSH and GPG keys——New SSH key）。
 
+### Win 与 Linux 时间同步
+
+Win 认为硬件时间是本地时间，Linux 认为硬件时间是 UTC 时间，因此在双系统中会出现时间不同步的问题。并且，Win 同步时间并不频繁，因而在 Win 下时间总会不准。可以在 Linux 中将硬件时间设置为本地时间：
+
+```bash
+timedatectl set-local-rtc 1 --adjust-system-clock
+```
+
 ## 卸载
 
 卸载 Ubuntu 时，需要先删除分区，然后修复引导。
