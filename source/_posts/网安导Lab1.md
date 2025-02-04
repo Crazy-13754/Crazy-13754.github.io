@@ -197,15 +197,21 @@ bash 的配置文件有很多，比如：
 上文中提到的 gedit 是一个图形化的文本编辑器，nano 是一个命令行下的功能较简单的文本编辑器，并提供了使用说明。
 
 Vim 不提供命令提示，因此你在使用时至少应该知道以下的内容：
+
 - Vim 有三种模式：命令模式、插入模式和可视模式。
 - 命令模式是进入 Vim 后的默认模式，可以使用各种命令。具体方法为：
-- - 按下 `i` 进入插入模式，按下 `Esc` 退出插入模式。
-- - 按下 `:` 进入命令行模式，可以输入命令：
-- - - `:w` 保存文件
-- - - `:q` 退出
-- - - `:wq` 保存并退出
-- - - `:q!` 强制退出
-- - 按下 `v` 进入可视模式，可以选择文本。
+  - 按下 `i` 进入插入模式，按下 `Esc` 退出插入模式。
+  - 按下 `:` 进入命令行模式，可以输入命令：
+    - `:w` 保存文件
+    - `:q` 退出
+    - `:wq` 保存并退出
+    - `:q!` 强制退出
+  - 按下 `v` 进入可视模式，可以选择文本。同样，按下 `Esc` 退出可视模式。
+- 在插入模式下，你可以输入文本。
+- 在可视模式下，你可以选择文本，其中：
+  - `v` 选择字符
+  - `V` 选择行
+  - `Ctrl + V` 选择块
 
 知道以上内容你至少可以打开文件、编辑文件、保存文件、退出 Vim，尽管不太流畅。Vim 完整使用方法请自行查阅。通常来说，若你能熟练使用 Vim,你可以完全在命令行下、不使用鼠标的完成工作，这将使你的工作效率大大提高（尽管学习曲线可能会很陡峭）。
 
@@ -250,7 +256,7 @@ sudo apt autoremove
 
 其前身为 `apt-get`，`apt` 对其进行了封装。其“后继”为 `aptitude`，它在解决依赖问题等表现的更好。
 
-{% note default 超级牛力！%}
+{% note default no-icon 超级牛力！%}
 
 使用 `apt -h` 或是 `apt-get -h` 最后一行会出现“本 APT 具有超级牛力。”
 
@@ -306,7 +312,9 @@ echo "Hello, World\n orld, world, heoll\n awaw qwqw " | grep "World"
 ```
 
 {% note info %}
-`less` 是一个分页器，它可以用来查看长文件。`man` 是查看命令文档的命令。`wc` 是一个统计命令，`-w` 参数表示统计单词数。
+`less` 是一个分页器，它可以用来查看长文件；
+`man` 是查看命令文档的命令；
+`wc` 是一个统计命令，`-w` 参数表示统计单词数。
 {% endnote %}
 
 重定向用于将命令的输出重定向到文件。比如：
@@ -331,6 +339,33 @@ cat < file.txt
 - 本地 git 仓库（非工作区）的内容保存在 `.git` 文件夹中。包括分支、提交、标签等信息。
 - git 是基于快照的，即每次提交要么保存完整的文件，要么没有改动不用保存。因此 git 进行代码回溯很快，但这也意味着 git 仓库会比较大，可能需要进行整理。另一个较老的版本控制系统 SVN 是基于差异的。
 - git 的分支是轻量级的，即创建分支只是创建一个指针，不会复制文件。因此，git 鼓励多分支开发。
+
+{% note primary no-icon 版本控制系统%}
+许多年后，当我站在被告席上时，总能清晰回忆起那个被乌云笼罩的下午。审判庭的顶灯像极了那天的电脑屏幕，刺得人睁不开眼。
+
+“为什么不用 SVN？要跑路直接删除服务器不就行了吗？”我问道。秘书在旁边轻轻点我一下，小声道：”我们伪装的可是先进的跨国电商公司！用 SVN 这种老掉牙的东西不一下子就漏馅了吗！“
+
+可怕的一天终究来临，虽然早有预感，可是当电话响起，老大被抓的消息传来时，我不免心中一阵恐慌，又泛起一丝悲凉。我们按照计划，立刻删除 `.git` 文件夹，然后把空仓库强制推送到远程仓库。然而，悲剧注定要发生，从 `GitHub` 上尚未删除的乱糟糟的分支到新来实习生个人电脑上没来得及删除的仓库，都成为了我们犯罪无可辩驳的证据。
+
+而我就更惨了。打来电话时，我慌得鬼使神差的输了个 `sudo rm -rf /`，那一大群网警破门而入时，那个该死的命令还在终端上闪烁，它执行的太慢了，我的整个家目录还是完好无损的。
+
+哦天杀的，或许我应该听从内心的第一个想法抱起电脑向地上砸呢，真是倒了一百万辈子血霉，整个项目就我写的代码最多，判的也最快。
+
+铁窗里的夜晚，我总会梦见那天开会我问为什么不用 SVN 时，老板那秃头下的白眼。
+
+是的，因此所以就是这样，学会使用 git 或是其他版本控制系统非常重要。虽然这句话和这个故事看上去没有任何关系。
+
+本段其实是想说明，git 和 SVN 的区别。
+
+git 的分布式的版本控制系统，每个人都存有一个完整的仓库，上面存有自 `git init` 以来所有的提交快照。因此，即使远程仓库删除跑路，你也可以通过本地 `clone` 的仓库恢复所有提交；并且，所有提交的内容进行哈希，使其不可篡改。
+
+git 是由 Linux 之父 Linus Torvalds 开发的，你可以发现，它的设计就是为了解决开源社区编写的同步问题。或者说，git 更自由，merge 一类的操作允许多人同时对同一文件进行修改；简单的分支和本地 `commit` 使得你可以随时保存当前工作状态，或是在不同的工作内容间切换。
+
+而 SVN 是集中式的版本控制系统，所有的提交都保存在服务器上。因此，如果服务器被删除，你的提交也就没了。此外，SVN 对二进制文件的支持更好。
+
+没有哪种东西更先进一说，不过是面对不同的需求罢了。
+
+{% endnote %}
 
 ## 任务
 
@@ -463,7 +498,7 @@ wine helloworld.exe
 - Wine 的配置文件。
 - 其他转译方法或工具。
 
-### hexo
+### Hexo
 
 我们的目标是使用 hexo 搭建一个博客，并部署到 GitHub Pages 上。
 
@@ -471,7 +506,7 @@ hexo 是一个静态博客框架，基于 Node.js。你可以使用 hexo 来搭�
 
 Node.js 是一个基于 Chrome V8 引擎的 JavaScript 运行环境。你可以使用 Node.js 来编写服务器端的 JavaScript 程序。
 
-它很快，因为它可以异步处理 I/O 操作。所以 hexo 很快，这也正是 其作者  tommy351 的初衷（Jekyll 的速度太慢了）。
+它（Node.js）很快，因为它可以异步处理 I/O 操作。所以 Hexo 很快，这也正是其作者 tommy351 的初衷（Jekyll 的速度太慢了）。
 
 其建站过程可以参考[官方文档](https://hexo.io/zh-cn/docs/setup)。
 
@@ -479,4 +514,93 @@ GitHub Pages 是 GitHub 提供的静态网站托管服务。你可以使用 GitH
 
 其部署过程可以参考[官方文档](https://docs.github.com/zh/pages)。
 
-你可以选择使用 GitHub Actions 来自动部署你的博客，也可以选择让手动上传/使用 hexo deploy 命令来部署你的博客，并让 GitHub Pages 从分支上读取你的博客。
+{% note info no-icon Hexo %}
+服务器上的静态页面是指页面内容固定不变的页面，如一个内容固定的 `.html` 文件。而动态页面是在用户请求时，根据脚本内容动态生成的页面，如根据 `.php` 读取用户身份，从而呈现不同页面内容的网页。
+
+虽然 Hexo 只能生成静态页面，但是它可以通过插件支持动态内容，比如评论系统、搜索系统等等。这些插件会在生成静态页面时，将动态内容转换为静态内容。
+
+Hexo 的作用是，将用户存放在 `source` 文件夹中的 Markdown 文件，根据主题和配置文件，生成静态页面于 `public` 文件夹中。
+
+`hexo s` 即 `hexo server` 命令在 `hexo g` 的同时，还会在 `localhost:4000` 上启动一个服务器，用于预览生成的页面，并且支持热更新。
+{% endnote %}
+
+{% note info no-icon GitHub Pages 及部署 %}
+你可以在某个仓库的 `Settings` -> `Pages` 中设置 GitHub Pages 的配置，比如分支、目录等。
+
+若没有 GitHub Pages 这样的服务，你需要自行租赁一个有公网 IP 的服务器，并购买一个域名，然后将域名解析到服务器上。然后，你需要在服务器上安装 Nginx 或 Apache 等 Web 服务器，将 Hexo 生成的静态页面放到 Web 服务器的目录中。两者效果将一致。
+
+下面提供两种部署到 GitHub Pages 的方法。
+
+{% tabs 部署到 GitHub Pages 的方法 %}
+<!-- tab GitHub Actions -->
+GitHub Actions 是 GitHub 提供的持续集成服务。你可以使用 GitHub Actions 来自动化构建、测试、部署等操作。由于 Actions 升级至 v3，网上的教程大多已经过时，现给出我的配置文件：
+
+```yaml .github/workflows/hexo.yml
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: A job to deploy blog.
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v3
+      with:
+        submodules: recursive
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '22.9.0'
+
+    - name: Install Pandoc
+      run: sudo apt-get install -y pandoc
+
+    - name: Install Dependencies and Hexo CLI
+      run: |
+        npm install
+        npm install -g hexo-cli
+
+    - name: Generate static files
+      run: hexo generate
+
+    - name: Upload artifact
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: './public'
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4
+```
+
+其中，形如 `actions/checkout@v3` 是别人写好上传的 action 片段，我们可以直接使用。
+
+本配置文件需要在仓库中 Pages 设置下选择是 GitHub Actions 部署，此外不需要其他配置。理论上，你只需要将这个配置文件放到 `.github/workflows` 文件夹下，然后推送到仓库中，就可以实现自动部署。
+
+Actions 自动化流程分为两个阶段，`build` 阶段用于生成静态页面，`deploy` 阶段用于部署静态页面。`build` 阶段生成的静态页面会被上传到 `deploy` 阶段，然后部署到 GitHub Pages 上。
+
+在 `deploy` 阶段，`npm install` 会根据 `package.json` 安装依赖，存放在 `node_modules` 文件夹中。
+<!-- endtab -->
+<!-- tab Hexo Deploy 或是手动部署 -->
+你可以使用 `hexo deploy` 命令来部署 Hexo 生成的静态页面。虽然 Hexo 的文档被骂的千疮百孔，但是官方文档毕竟是官方文档，还是能用的。
+
+使用这种方法时，你需要在相应的 GitHub 库中设置 Pages 为类似 `gh-pages` 分支中读取这样。
+<!-- endtab -->
+{% endtabs %}
+{% endnote %}
