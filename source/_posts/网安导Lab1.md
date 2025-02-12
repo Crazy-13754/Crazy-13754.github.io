@@ -192,7 +192,7 @@ bash 的配置文件有很多，比如：
 
 在 Linux 文件系统中，`..` 表示上级目录，`.` 表示当前目录，`~` 表示用户的家目录。
 
-##### Vim
+#### Vim
 
 上文中提到的 gedit 是一个图形化的文本编辑器，nano 是一个命令行下的功能较简单的文本编辑器，并提供了使用说明。
 
@@ -201,7 +201,7 @@ Vim 不提供命令提示，因此你在使用时至少应该知道以下的内�
 - Vim 有三种模式：命令模式、插入模式和可视模式。
 - 命令模式是进入 Vim 后的默认模式，可以使用各种命令。具体方法为：
   - 按下 `i` 进入插入模式，按下 `Esc` 退出插入模式。
-  - 按下 `:` 进入命令行模式，可以输入命令：
+  - 按下 `:` 进入命令行模式（底线命令模式），可以输入命令，其中：
     - `:w` 保存文件
     - `:q` 退出
     - `:wq` 保存并退出
@@ -339,6 +339,24 @@ cat < file.txt
 - 本地 git 仓库（非工作区）的内容保存在 `.git` 文件夹中。包括分支、提交、标签等信息。
 - git 是基于快照的，即每次提交要么保存完整的文件，要么没有改动不用保存。因此 git 进行代码回溯很快，但这也意味着 git 仓库会比较大，可能需要进行整理。另一个较老的版本控制系统 SVN 是基于差异的。
 - git 的分支是轻量级的，即创建分支只是创建一个指针，不会复制文件。因此，git 鼓励多分支开发。
+
+{% note info Git 基本配置与 SSH 密钥设置 %}
+git 是一个本机上的软件；而 GitHub 是一个远程仓库。
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "Your Email"
+```
+
+为 GitHub 设置 SSH 密钥：
+
+```bash
+ssh-keygen # 一路回车
+cat ~/.ssh/id_rsa.pub
+```
+
+将输出的内容添加到 GitHub 的 SSH 密钥中（GitHub 设置——SSH and GPG keys——New SSH key）。
+{% endnote %}
 
 {% note primary no-icon 版本控制系统%}
 许多年后，当我站在被告席上时，总能清晰回忆起那个被乌云笼罩的下午。审判庭的顶灯像极了那天的电脑屏幕，刺得人睁不开眼。
@@ -480,14 +498,12 @@ wine helloworld.exe
 
 <center>
 ![Wine 运行结果](/images/网安导Lab1/Wine运行结果.png)
-*运行结果 1*
 </center>
 
 可见其中文支持有问题。
 
 <center>
-![Wine 运行结果](/images/网安导Lab1/Wine运行结果2.png)
-*运行结果 2*
+![Wine 运行结果2](/images/网安导Lab1/Wine运行结果2.png)
 </center>
 
 这个用了不少句柄的程序还算正常。

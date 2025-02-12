@@ -29,7 +29,9 @@ jobs:
         npm install -g hexo-cli
 
     - name: Generate static files
-      run: hexo generate
+      run: |
+        hexo clean
+        hexo generate
 
     - name: Upload artifact
       uses: actions/upload-pages-artifact@v3
