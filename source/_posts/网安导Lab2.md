@@ -1016,101 +1016,95 @@ if __name__ == "__main__":
 
 `import gdb` 导入 GDB 模块。`gdb.execute` 函数用于执行 GDB 命令。类似地，我们可以用 `gdb.execute` 完成 GDB 动态调试的自动化。
 
-例如，我们有这样的一个程序：
+例如，我们可能会注意到自己的程序在某些情况下会崩溃退出，想要找到崩溃的输入。我们可以通过 Python 脚本自动化这个过程。
 
-```c
+```c crash.c
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
+#include <string.h>
 
-#define MAX_SIZE 100000
-
-void obfuscate(char *input)
+void process_input(char *input)
 {
-    int random_factor[100][3];
-    srand(0LL);
+    char buffer[10];
+    strcpy(buffer, input);  // 这里存在缓冲区溢出漏洞
+    printf("Processed input: %s\n", buffer);
+}
 
-    for (int j = 0; j < 100; j++)
+void handle_request(char *request)
+{
+    printf("Handling request: %s\n", request);
+    process_input(request);
+}
+
+void server_loop()
+{
+    char *request = (char *)malloc(100 * sizeof(char));
+    if (request == NULL)
     {
-        for (int k = 0; k < 3; k++)
+        fprintf(stderr, "Memory allocation failed\n");
+        exit(1);
+    }
+
+    while (1)
+    {
+        printf("Enter a request: ");
+        fgets(request, 100, stdin);
+        request[strcspn(request, "\n")] = '\0';  // 去除换行符
+
+        if (strcmp(request, "exit") == 0)
         {
-            random_factor[j][k] = rand();
+            break;
         }
+
+        handle_request(request);
     }
 
-    for (int i = 0; input[i] != '\0'; i++)
-    {
-        input[i] = abs((input[(input[i + 1] == '\0') ? i + 1 : 0] ^ random_factor[i][0] ^ (input[i] + random_factor[i][1]) % (256 ^ random_factor[i][2])) + random_factor[i][3]) % 95 + 32;
-    }
+    free(request);
 }
 
 int main()
 {
-    char input[MAX_SIZE];
-    scanf("%99s", input);
-
-    printf("You input: %s\n", input);
-
-    obfuscate(input);
-
-    printf("Processed input: %s\n", input);
-
+    server_loop();
     return 0;
 }
 ```
 
-现在，我们获得了某个输入的输出，想要找到原始输入。
-
-```text 例子
-You input: AAAAB3NzaC1yc2EAAAADAQABAAABgQCnZfmfODcOKr9lrOtKO7rl+KdgPGenju+xfPiiKLT2MbnKUAzn7oXJc3cv50b8OT4vOI4
-Processed input: cUw)TJLdO8Ezqi;P?w{5Jaj2^i91UwLRS403dqm0`A* 7iX;5dF DrAM=vzj/gZ^yI;"\+{'Gt-9CrhCej.Ar|#5n!XF'oLg[q?
-（假设无输入，推演原始输入）
-```
-
-在此代码中，由于使用了 `srand(0LL)`，所以随机数将是一个固定的序列，而且混淆后的字符串的第 `i` 位与 `i` 和 `i+1` 位有关。即除了最后一位，混淆后的序列的每一位都与原序列的两位有关。然而，其逆向操作代码写起来十分的烦人，需要考虑许多东西；在更多情况下只有二进制，并且文件经过混淆和膨胀难以分析逻辑。
-
-这时，我们可以使用 GDB Python 脚本来自动化调试。其具体思路为，在输入字符串后设置还原点，并在执行 `obfuscate` 函数后设置断点，每次逐位检测混淆后字符串是否满足条件，逐位增加还原字符串。
-
-```python script.py
+```python crash.py
 import gdb
-
-target = "cUw)TJLdO8Ezqi;P?w{5Jaj2^i91UwLRS403dqm0`A* 7iX;5dF DrAM=vzj/gZ^yI;\"\+{'Gt-9CrhCej.Ar|#5n!XF'oLg[q?"
-alphabet = ascii.printable
-
-class ObfuscateBreakpoint(gdb.Breakpoint):
-    def __init__(self, spec, target):
-        super().__init__(spec)
-        self.target = target
-        self.current_index = 0
-        self.current_guess = [' '] * len(target)
-
-    def stop(self):
-        frame = gdb.newest_frame()
-        input_addr = frame.read_var('input')
-        input_str = input_addr.string()
-
-        if input_str == self.target:
-            print("Found input:", ''.join(self.current_guess))
-            gdb.execute("quit")
-            return True
-
-        for char in alphabet:
-            self.current_guess[self.current_index] = char
-            gdb.execute(f"set input[{self.current_index}] = '{char}'")
-            gdb.execute("continue")
-            input_str = input_addr.string()
-            if input_str[self.current_index] == self.target[self.current_index]:
-                self.current_index += 1
-                break
-
-        return False
+import string
+import itertools
 
 def main():
-    gdb.execute("file a.out")
-    gdb.execute("b obfuscate")
-    gdb.execute("r")
-    ObfuscateBreakpoint("*obfuscate", target)
-    gdb.execute("continue")
+    gdb.execute("file crash")
+    gdb.execute("b handle_request")
+
+    # 生成所有可能的输入组合
+    chars = string.ascii_letters + string.digits + string.punctuation
+    max_length = 20  # 设置最大输入长度
+
+    for length in range(1, max_length + 1):
+        for input_combination in itertools.product(chars, repeat=length):
+            input_str = ''.join(input_combination)
+
+            # 运行程序
+            gdb.execute("r", to_string=True)
+
+            # 跳过 fgets
+            gdb.execute("jump handle_request", to_string=True)
+
+            # 替换 request 字符串的内容
+            request_addr = gdb.parse_and_eval("request")
+            gdb.execute(f"set {request_addr} = \"{input_str}\"", to_string=True)
+
+            # 继续执行程序
+            result = gdb.execute("continue", to_string=True)
+
+            if "SIGSEGV" in result or "Segmentation fault" in result:
+                print(f"Program crashed with input: {input_str}")
+                print(result)
+                return
+
+            gdb.execute("kill", to_string=True)
 
 if __name__ == "__main__":
     main()
