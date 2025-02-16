@@ -994,6 +994,8 @@ end
 {% endnote %}
 {% endnote %}
 
+##### 基础用法
+
 ```bash
 gdb -q -x script.py
 ```
@@ -1016,6 +1018,8 @@ if __name__ == "__main__":
 
 `import gdb` 导入 GDB 模块。`gdb.execute` 函数用于执行 GDB 命令。类似地，我们可以用 `gdb.execute` 完成 GDB 动态调试的自动化。
 
+##### 自动化测试
+
 例如，我们可能会注意到自己的程序在某些情况下会崩溃退出，想要找到崩溃的输入。我们可以通过 Python 脚本自动化这个过程。
 
 ```c crash.c
@@ -1026,7 +1030,7 @@ if __name__ == "__main__":
 void process_input(char *input)
 {
     char buffer[10];
-    strcpy(buffer, input);  // 这里存在缓冲区溢出漏洞
+    strcpy(buffer, input);  // 这里存在缓冲区溢出漏洞，实际情况会更复杂
     printf("Processed input: %s\n", buffer);
 }
 
@@ -1076,36 +1080,140 @@ import itertools
 
 def main():
     gdb.execute("file crash")
+    gdb.execute("set disable-randomization on") # 关闭 ASLR，这样每次运行程序的地址都是固定的
     gdb.execute("b handle_request")
+    gdb.execute("b *0x00005555555553c7")
+    # 我们想要测试的字符集
+    charset = string.ascii_letters + string.digits # 可以根据实际情况修改
+    print(charset)
 
-    # 生成所有可能的输入组合
-    chars = string.ascii_letters + string.digits + string.punctuation
-    max_length = 20  # 设置最大输入长度
+    # 主要思想是，我们不断构造输入请求，直到程序崩溃。因此，我们跳过 `server_loop` 函数，直接进入 `handle_request` 函数，进行测试并重复循环。
 
-    for length in range(1, max_length + 1):
-        for input_combination in itertools.product(chars, repeat=length):
-            input_str = ''.join(input_combination)
-
-            # 运行程序
-            gdb.execute("r", to_string=True)
-
-            # 跳过 fgets
-            gdb.execute("jump handle_request", to_string=True)
-
-            # 替换 request 字符串的内容
-            request_addr = gdb.parse_and_eval("request")
-            gdb.execute(f"set {request_addr} = \"{input_str}\"", to_string=True)
-
-            # 继续执行程序
-            result = gdb.execute("continue", to_string=True)
-
-            if "SIGSEGV" in result or "Segmentation fault" in result:
-                print(f"Program crashed with input: {input_str}")
-                print(result)
-                return
-
-            gdb.execute("kill", to_string=True)
+    for length in range(1, 101):  # 假设最大输入长度为 100
+        for candidate in itertools.product(charset, repeat=length): # itertools.product 会生成所有长度为 length 的字符串
+            test_input = ''.join(candidate)
+            print(f"\033[1;32mTesting: {test_input}\033[0m", end='\r')
+            gdb.execute(f"run < <(echo {test_input})", to_string=True)
+            # 如果程序崩溃，我们就可以看到类似如下的输出：
+            # Program received signal SIGSEGV, Segmentation fault.
+            # 因此我们可以通过 GDB 的输出来判断程序是否崩溃
+            if "SIGSEGV" in gdb.execute("bt", to_string=True):
+                print(f"Crash found with input: {test_input}")
+                break
+            # 若没有崩溃，继续下一个测试。此时程序在 *0x00005555555553c7 处停止，我们可以继续输入下一个测试用例
+            # gdb.execute("kill")
 
 if __name__ == "__main__":
     main()
 ```
+
+##### 多线程
+
+以下内容译自 [GDB 官方文档](https://sourceware.org/gdb/current/onlinedocs/gdb.pdf) 23.3.2.2 节：
+
+GDB 并不是线程安全的。如果你的 Python 程序使用了多个线程，你必须小心，只能在 GDB 线程中调用 GDB 特定的函数。GDB 提供了一些函数来帮助处理这个问题。
+
+###### gdb.block_signals() [函数]
+
+如前所述（参见第 23.3.2.1 节 [Basic Python]），某些信号必须传递给 GDB 主线程。`block_signals` 函数返回一个上下文管理器，该管理器将在进入时阻塞这些信号。这可以在启动新线程时使用，以确保信号在新线程中被阻塞，例如：
+
+```python
+with gdb.block_signals():
+    start_new_thread()
+```
+
+###### gdb.Thread [类]
+
+这是 Python 的 `threading.Thread` 类的子类。它重写了 `start` 方法，以调用 `block_signals`，使其成为在 GDB 中创建线程的易用替代品。
+
+###### gdb.interrupt() [函数]
+
+这会使 GDB 反应，就像用户在终端输入了一个 `control-C` 字符一样。也就是说，如果被调试程序正在运行，它会被中断；如果 GDB 命令正在执行，它会被停止；如果 Python 命令正在运行，会引发 `KeyboardInterrupt`。与 GDB 中的大多数 Python API 不同，`interrupt` 是线程安全的。
+
+###### gdb.post_event(event) [函数]
+
+将 `event`（一个不带参数的可调用对象）放入 GDB 的内部事件队列。这个可调用对象将在稍后的某个时间点，在 GDB 的事件处理过程中被调用。使用 `post_event` 发布的事件将按发布的顺序运行；然而，无法知道它们相对于 GDB 内部的其他事件何时被处理。
+
+与 GDB 中的大多数 Python API 不同，`post_event` 是线程安全的。例如：
+
+```gdb
+(gdb) python
+>import threading
+>
+>class Writer():
+> def __init__(self, message):
+> self.message = message;
+> def __call__(self):
+> gdb.write(self.message)
+>
+>class MyThread1 (threading.Thread):
+> def run (self):
+> gdb.post_event(Writer("Hello "))
+>
+>class MyThread2 (threading.Thread):
+> def run (self):
+> gdb.post_event(Writer("World\n"))
+>
+>MyThread1().start()
+>MyThread2().start()
+>end
+(gdb) Hello World
+```
+
+这个示例展示了如何使用 `gdb.post_event` 在多线程环境中安全地调用 GDB 函数。
+
+以下是例子：
+```python
+import gdb
+import string
+import itertools
+import threading
+
+# 测试函数
+def test_input(charset, length, start, end):
+    for candidate in itertools.product(charset, repeat=length):
+        test_input = ''.join(candidate)
+        print(f"\033[92mTesting input: {test_input}\033[0m", end='\r')
+        gdb.execute(f"run < <(echo {test_input})", to_string=True)
+        if "SIGSEGV" in gdb.execute("bt", to_string=True):
+            print(f"\033[91mCrash found with input: {test_input}\033[0m")
+            return
+        gdb.execute("kill")
+
+def main():
+    gdb.execute("file crash")
+    gdb.execute("set disable-randomization on")  # 关闭 ASLR，这样每次运行程序的地址都是固定的
+    gdb.execute("b handle_request")
+    gdb.execute("b *0x00005555555553c7")
+    # 我们想要测试的字符集
+    charset = string.ascii_letters + string.digits  # 可以根据实际情况修改
+    print(charset)
+
+    # 创建线程
+    threads = []
+    num_threads = 4  # 线程数量，可以根据需要调整
+    for length in range(1, 101):  # 假设最大输入长度为 100
+        for i in range(num_threads):
+            start = i * (len(charset) // num_threads)
+            end = (i + 1) * (len(charset) // num_threads)
+            thread = threading.Thread(target=test_input, args=(charset[start:end], length, start, end))
+            threads.append(thread)
+            thread.start()
+
+    # 等待所有线程完成
+    for thread in threads:
+        thread.join()
+
+if __name__ == "__main__":
+    main()
+```
+
+#### GDB 插件
+
+有不少 GDB 插件可以为 GDB 提供图形化界面、自动化调试等功能，例如 GEF、Pwndbg、gdb-dashboard 等。
+
+[GEF github](https://github.com/hugsy/gef)
+
+[Pwndbg github](https://github.com/pwndbg/pwndbg)
+
+[gdb-dashboard github](https://github.com/cyrus-and/gdb-dashboard)

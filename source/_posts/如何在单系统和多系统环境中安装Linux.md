@@ -481,3 +481,13 @@ sudo apt install -y boot-repair && boot-repair
 ```
 
 用 Recommended repair 即可。
+
+## PS: 不使用 U 盘的方法
+
+我们下载的 `.iso` 文件实际上是一个光盘镜像，包含了系统所需的所有文件和目录结构、文件系统属性，并且不需要再进行编译。因此，我们只要按照安装程序的规则将这些文件复制到硬盘上，然后通过引导加载这些文件即可。
+
+同样，要为 Ubuntu 创建一个分区，并且文件系统为 FAT32，然后将 `.iso` 文件解压到这个分区中。
+
+然后再为这个分区创建一个引导项。在 Win 下，可以使用 EasyBCD 创建一个引导项，选择添加新条目——ISO——选择你的 `.iso` 文件即可。
+
+如果不想再安软件，可以[使用 DiskGenius 创一个临时引导项](https://www.diskgenius.cn/exp/manage-UEFI-boot-option.php)，进入 Ubuntu 后再使用 boot-repair 修复引导。Ubuntu 的引导文件在 `/boot/efi/EFI/ubuntu`。

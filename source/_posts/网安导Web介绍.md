@@ -1,17 +1,15 @@
 ---
-title: 网安导Web介绍
+title: 网安导实验四
 date: 2024-12-09 18:23:10
 tags:
 - Web
 - 网安导
-categories: Web
+categories: 网安导
 ---
 
-试讲 PHP.
+网安导实验四：“Web 安全”讲义
 
 <!-- more -->
-
-事先声明，我不到 24h 前才知道要讲，所以这个文档可能会有很多错误，还请见谅。
 
 默认已经学会了网络基础、HTML、CSS、JavaScript。
 
@@ -72,7 +70,6 @@ PHP 是世界上最好的语言。
 
 <center>
 ![php是最好的语言](/images/网安导Web介绍/php是最好的语言.png)
-*图 1: php是最好的语言*
 </center>
 
 PHP特别适合于 Web 开发，并且可以嵌入到 HTML 中。PHP 语法借鉴了 C、Java 和 Perl，易于学习和使用。
