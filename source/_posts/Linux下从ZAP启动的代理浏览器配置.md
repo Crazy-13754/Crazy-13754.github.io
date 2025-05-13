@@ -2,6 +2,10 @@
 title: Linux下从ZAP启动的代理浏览器配置
 date: 2025-03-09 14:41:07
 tags:
+- ZAP
+categories:
+- Web
+- CTF
 ---
 
 ZAP 版本：2.16.0，使用 Firefox 作为代理浏览器。
