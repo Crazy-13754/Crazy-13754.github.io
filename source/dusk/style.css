@@ -1,0 +1,170 @@
+:root {
+  --paper: #fbfaff;
+  --ink: #292941;
+  --muted: #696982;
+  --accent: #7560ac;
+  --rule: #e5e2f0;
+  --wash: #f0eef9;
+  --sky: url(dawn.png);
+  --serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+  color-scheme: light;
+}
+:root[data-mode=dark] {
+  --paper: #191a2b;
+  --ink: #eeecfa;
+  --muted: #afafc9;
+  --accent: #bfacf7;
+  --rule: #35354d;
+  --wash: #24253b;
+  --sky: url(night.png);
+  color-scheme: dark;
+}
+:root {
+  --content-bg-color: var(--paper);
+  --body-bg-color: var(--paper);
+  --card-bg-color: var(--wash);
+  --text-color: var(--ink);
+  --link-color: var(--ink);
+  --link-hover-color: var(--accent);
+  --blockquote-color: var(--muted);
+  --selection-bg: #7965ad;
+  --selection-color: white;
+  --table-row-odd-bg-color: var(--wash);
+  --table-row-hover-bg-color: var(--rule);
+  --highlight-background: var(--wash);
+  --highlight-foreground: var(--ink);
+  --highlight-gutter-background: var(--rule);
+  --highlight-gutter-foreground: var(--muted);
+}
+body {font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif}
+.headband, .menu .menu-item-search, :root:not([data-mode=dark]) .sun, [data-mode=dark] .moon {display:none}
+header.header, .main-inner, .footer-inner {
+  width: min(900px, 90%);
+  margin: auto;
+  padding-inline: 0;
+}
+header.header {
+  display:flex;
+  align-items:center;
+  gap: 22px;
+  padding: 26px 0;
+}
+.site-brand-container {display:contents}
+.signature {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-right:auto;
+  border:none;
+  font: bold 16px ui-monospace, Consolas, monospace;
+}
+.signature img {border-radius:50%;opacity:1}
+.header button {
+  order:2;
+  background:none;
+  color:var(--ink);
+  border:none;
+  padding:4px;
+  cursor:pointer;
+}
+.header button:hover {color:var(--accent)}
+.header svg {display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.header .menu {display:flex;gap:28px;margin:0}
+.header .menu .menu-item {margin:0}
+.header .menu .menu-item a {font-size:15px;padding:3px 0}
+.menu .menu-item a.menu-item-active {color:var(--accent)}
+.landscape {
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:244px;
+  margin: 14px 0 44px;
+}
+.landscape::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:var(--sky) right center / cover no-repeat;
+  image-rendering:pixelated;
+  mask-image:linear-gradient(90deg,transparent 2%,#0001 29%,black 63%);
+  border-radius:5px;
+}
+.landscape h1 {font: bold clamp(34px,4vw,48px)/1.45 var(--serif);letter-spacing:.1em;margin:0}
+.landscape p {font: 17px/2 var(--serif);letter-spacing:.1em;margin:15px 0 0;color:var(--muted)}
+.year {
+  display:flex;
+  gap:22px;
+  align-items:center;
+  color:var(--accent);
+  font: normal 24px Georgia,serif;
+  letter-spacing:.06em;
+  margin:34px 0 4px;
+}
+.year::after {content:"";height:1px;background:var(--rule);flex:1}
+.entry {
+  display:grid;
+  position:relative;
+  grid-template-columns: 90px 1fr 24px;
+  align-items:baseline;
+  padding:23px 0;
+  border-bottom:1px solid var(--rule);
+}
+.entry time {font:14px ui-monospace,Consolas,monospace;color:var(--muted)}
+.entry h3 {margin:0;font-size:20px;font-weight:550;line-height:1.55}
+.entry a {border:0}
+.entry a::after {content:"";position:absolute;inset:0}
+.entry p {font-size:15px;line-height:1.7;margin:6px 0 0;color:var(--muted)}
+.arrow {font-size:20px;color:var(--muted);transition:transform .2s}
+.entry:hover .arrow {transform:translate(3px,-3px);color:var(--accent)}
+.main-inner:not(.journal) {max-width:760px}
+.posts-expand .post-header, .posts-expand .post-title, .posts-expand .post-meta-container {text-align:left}
+.posts-expand .post-title {font: bold clamp(26px, 3vw, 35px)/1.5 var(--serif)}
+.posts-expand .post-meta-container {color:var(--muted);margin:16px 0 36px;border-bottom:1px solid var(--rule);padding-bottom:20px}
+.post-body {line-height:2;font-size:17px;overflow-wrap:anywhere}
+.post-body a {color:var(--accent);border-color:var(--accent)}
+.post-body pre {font-size:14px}
+.post-body blockquote {border-color:var(--accent)}
+.post-body img {opacity:1}
+.sidebar, .sidebar-toggle {background:#28283f}
+.footer-inner {color:var(--muted);font-size:13px}
+@media(max-width:767px) {
+  header.header {gap:12px;padding:18px 0;flex-wrap:wrap}
+  .site-nav-toggle {position:static;order:3}
+  .site-nav-toggle button.toggle {box-sizing:content-box;padding:6px;width:19px}
+  .arrow {display:none}
+  .site-nav-toggle .toggle .toggle-line {background:var(--ink)}
+  .header .site-nav {order:4;width:100%;padding:0}
+  .header .menu {justify-content:space-around;gap:0;border-color:var(--rule)}
+  .landscape {min-height:225px;justify-content:flex-start;margin:12px 0 30px}
+  .landscape::before {
+    background-size:auto 100%;
+    background-position:78% 50%;
+    mask-image:linear-gradient(transparent 26%,black 63%);
+  }
+  .landscape p {color:var(--ink);font-size:14px;margin-top:6px;letter-spacing:.04em}
+  .entry {grid-template-columns:48px 1fr;padding:18px 0}
+  .entry time {font-size:12px}
+  .entry h3 {font-size:17px;text-wrap:balance}
+  .entry p {font-size:14px;text-wrap:pretty}
+  .post-body {font-size:16px}
+}
+.post-meta {justify-content:flex-start}
+.github-corner svg {fill:var(--accent)}
+.sidebar-toggle {border-radius:50%;padding:9px}
+@media(max-width:991px) {
+  .sidebar-toggle {right:6px;bottom:16px;opacity:.8}
+}
+.book-mark-link::before {
+  content:"";
+  display:block;
+  width:14px;
+  height:24px;
+  background:var(--accent);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);
+}
+@media(max-width:767px) {
+  body:has(.journal):not(.sidebar-active) .sidebar-toggle {left:8px;right:auto}
+}

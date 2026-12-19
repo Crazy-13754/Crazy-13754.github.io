@@ -1,0 +1,27 @@
+{% extends '_layout.njk' %}
+{% import '_macro/sidebar.njk' as sidebar_template with context %}
+{% block title %}{{ title }}{% endblock %}
+{% block class %}index journal{% endblock %}
+{% block sidebar %}{{ sidebar_template.render(false) }}{% endblock %}
+{% block content %}
+  <header class="landscape">
+    <h1>{{ config.title }}</h1>
+    <p>{{ config.description }}</p>
+  </header>
+  {% set posts = page.posts.toArray() %}
+  {% for post in posts %}
+    {% if loop.first or date(post.date, 'YYYY') != date(posts[loop.index0 - 1].date, 'YYYY') %}
+      <h2 class="year">{{ date(post.date, 'YYYY') }}</h2>
+    {% endif %}
+    <article class="entry">
+      <time datetime="{{ date(post.date, 'YYYY-MM-DD') }}">{{ date(post.date, 'MM.DD') }}</time>
+      <div>
+        <h3><a href="{{ url_for(post.path) }}">{{ journal_text(post.title) | escape }}</a></h3>
+        {% set summary = journal_text(post.description or post.excerpt or post.content) | trim %}
+        <p>{{ truncate(summary, {length: 74}) | escape }}</p>
+      </div>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </article>
+  {% endfor %}
+  {% include '_partials/pagination.njk' %}
+{% endblock %}
