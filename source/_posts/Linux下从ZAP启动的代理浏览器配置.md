@@ -83,4 +83,4 @@ sudo apt-get update && sudo apt-get install firefox
 
 此时在"选项-Selenium"中配置 Firefox 的路径为 `/usr/bin/firefox` 即可。
 
-![完成效果](/images/Linux下从ZAP启动的代理浏览器/image.png)
+![完成效果](/images/Linux下从ZAP启动的代理浏览器配置/image.png)
