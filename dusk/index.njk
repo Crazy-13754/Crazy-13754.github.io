@@ -20,7 +20,6 @@
         {% set summary = journal_text(post.description or post.excerpt or post.content) | trim %}
         <p>{{ truncate(summary, {length: 74}) | escape }}</p>
       </div>
-      <span class="arrow" aria-hidden="true">↗</span>
     </article>
   {% endfor %}
   {% include '_partials/pagination.njk' %}
