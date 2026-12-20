@@ -1,8 +1,6 @@
 {% extends '_layout.njk' %}
-{% import '_macro/sidebar.njk' as sidebar_template with context %}
 {% block title %}{{ title }}{% endblock %}
 {% block class %}index journal{% endblock %}
-{% block sidebar %}{{ sidebar_template.render(false) }}{% endblock %}
 {% block content %}
   <header class="landscape">
     <h1>{{ config.title }}</h1>

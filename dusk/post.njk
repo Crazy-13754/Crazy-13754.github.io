@@ -1,0 +1,15 @@
+{% extends '_layout.njk' %}
+{% block title %}{{ page.title }} | {{ title }}{% endblock %}
+{% block class %}post posts-expand{% endblock %}
+{% block content %}
+  {% if page.toc.enable %}
+    {% set outline = toc(page.content, {class: 'outline', list_number: page.toc.number, max_depth: page.toc.max_depth}) %}
+    {% if outline %}
+      <details class="contents">
+        <summary>文章目录</summary>
+        <nav aria-label="文章目录">{{ outline }}</nav>
+      </details>
+    {% endif %}
+  {% endif %}
+  {{ partial('_macro/post.njk', {post: page}) }}
+{% endblock %}

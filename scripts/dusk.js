@@ -5,6 +5,11 @@ const path = require('node:path');
 hexo.extend.filter.register('before_generate', function () {
   for (const [view, file] of Object.entries({
     'index.njk': 'index.njk',
+    'post.njk': 'post.njk',
+    'archive.njk': 'listing.njk',
+    'category.njk': 'listing.njk',
+    'tag.njk': 'listing.njk',
+    '_partials/footer.njk': 'footer.njk',
     '_partials/header/brand.njk': 'nav.njk'
   })) {
     this.theme.setView(view, fs.readFileSync(path.join(this.base_dir, 'dusk', file), 'utf8'));

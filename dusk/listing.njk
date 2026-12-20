@@ -1,0 +1,18 @@
+{% extends '_layout.njk' %}
+{% set heading = page.category or page.tag or '文章归档' %}
+{% block title %}{{ heading | escape }} | {{ title }}{% endblock %}
+{% block class %}listing{% endblock %}
+{% block content %}
+  <h1>{{ heading | escape }}</h1>
+  {% set posts = page.posts.toArray() %}
+  {% for post in posts %}
+    {% if loop.first or date(post.date, 'YYYY') != date(posts[loop.index0 - 1].date, 'YYYY') %}
+      <h2 class="year">{{ date(post.date, 'YYYY') }}</h2>
+    {% endif %}
+    <a class="listing-row" href="{{ url_for(post.path) }}">
+      <time datetime="{{ date(post.date, 'YYYY-MM-DD') }}">{{ date(post.date, 'MM.DD') }}</time>
+      <span>{{ journal_text(post.title) | escape }}</span>
+    </a>
+  {% endfor %}
+  {% include '_partials/pagination.njk' %}
+{% endblock %}
